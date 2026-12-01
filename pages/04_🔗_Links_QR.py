@@ -13,7 +13,7 @@ st.set_page_config(page_title="Links & QR", page_icon="🔗", layout="wide")
 # (이름, 주소, 설명) 형식으로 한 줄씩 추가하세요.
 # ------------------------------------------
 LINKS = [
-    ("📊 TCE 수업 슬라이드", "https://docs.google.com/presentation/d/여기에_슬라이드_ID/edit", "Google Slides"),
+    ("📊 20261203 GNU 정책포럼", "https://docs.google.com/presentation/d/1powkuMYa4ikh8UOUwWMd-p0GqULPy3I-KdQ81ALZWj0/edit?usp=sharing", "Google Slides"),
     # ("📄 두 번째 자료", "https://...", "설명"),
 ]
 
