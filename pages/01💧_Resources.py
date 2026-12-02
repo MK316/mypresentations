@@ -18,7 +18,21 @@ CLASSROOMS = [
         "semester": "Fall",
         "title": "Digital Literacy and English Education",
         "description": "Course materials, learning activities, and projects.",
-        "url": "",  # Add the classroom Streamlit URL here.
+        "url": "https://dlclass.streamlit.app",  # Add the classroom Streamlit URL here.
+    },
+    {
+        "year": 2026,
+        "semester": "Fall",
+        "title": "English Phonology",
+        "description": "Course materials, learning activities, and projects.",
+        "url": "https://englishphonology.streamlit.app",  # Add the classroom Streamlit URL here.
+    },
+    {
+        "year": 2026,
+        "semester": "Fall",
+        "title": "English Linguistics: Special Topics II",
+        "description": "Course materials, learning activities, and projects.",
+        "url": "https://englishlinguistics.streamlit.app",  # Add the classroom Streamlit URL here.
     },
 ]
 
