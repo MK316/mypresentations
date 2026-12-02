@@ -126,3 +126,164 @@ body { margin: 0; padding: 0; font-family: Inter, "Segoe UI", "Noto Sans KR", sa
 .archive-subtitle { color: var(--gray); font-size: 16px; line-height: 1.6; margin-bottom: 18px; }
 .archive-meta { color: var(--gray); font-size: 13px; line-height: 1.7; }
 .card-divider { height: 1px; background: var(--border); margin: 23px 0 18px; }
+.actions { display: flex; gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; flex: 1; padding: 13px 18px; border-radius: 6px; font: 600 14px Inter, "Segoe UI", sans-serif; cursor: pointer; text-decoration: none; }
+.btn-primary { background: var(--dark); color: white; border: 1px solid var(--dark); }
+.btn-primary:hover { background: var(--main); }
+.btn-outline { background: white; color: var(--dark); border: 1px solid var(--border); }
+.btn-outline:hover { background: var(--light); }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.pending-material { width: 100%; padding: 13px 18px; background: var(--light); border: 1px solid var(--border); border-radius: 6px; color: var(--gray); font-size: 13px; text-align: center; }
+dialog { border: none; border-radius: 14px; padding: 28px; width: min(480px, 94vw); max-height: 94vh; overflow-y: auto; text-align: center; color: var(--dark); box-shadow: 0 20px 70px rgba(0,0,0,.25); }
+dialog::backdrop { background: rgba(10,25,40,.72); }
+.modal-label { color: var(--main); font-size: 11px; letter-spacing: 2px; margin-bottom: 12px; }
+.modal-title { font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+.modal-description { color: var(--gray); font-size: 13px; line-height: 1.6; }
+#qrcode { display: flex; justify-content: center; padding: 24px; background: white; margin: 12px auto; }
+#qrcode img, #qrcode canvas { max-width: 100%; height: auto; image-rendering: pixelated; }
+#share-link { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 5px; font-size: 12px; color: var(--gray); }
+.modal-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.modal-actions .btn { font-size: 12px; }
+#status { min-height: 18px; font-size: 12px; color: var(--gray); margin-top: 8px; }
+.close-btn { width: 100%; padding: 12px; margin-top: 10px; background: var(--light); border: none; border-radius: 6px; color: var(--gray); cursor: pointer; }
+.footer { text-align: center; padding: 25px 10px; border-top: 1px solid var(--border); color: var(--gray); font-size: 12px; line-height: 1.8; margin-top: 40px; }
+.footer-motto { font-size: 10px; color: var(--main); letter-spacing: 2px; margin-top: 12px; }
+@media(max-width:600px) {
+    .archive-card { padding: 18px; } .archive-info { gap: 12px; }
+    .archive-icon { width: 42px; height: 42px; font-size: 20px; }
+    .archive-title { font-size: 19px; } .actions { flex-direction: column; }
+    dialog { padding: 18px; }
+}
+</style>
+</head>
+<body>
+<main id="archive"></main>
+<footer class="footer">
+    <strong>Department of English Education</strong><br>
+    Gyeongsang National University
+    <div class="footer-motto">EXPLORE · COLLABORATE · LEARN</div>
+</footer>
+<dialog id="qr-modal">
+    <div class="modal-label">SHARE THIS WORKSHOP</div>
+    <div class="modal-title" id="qr-title"></div>
+    <div class="modal-description">Scan the QR code to access the materials.</div>
+    <div id="qrcode"></div>
+    <input id="share-link" type="text" aria-label="Material link" readonly>
+    <div class="modal-actions">
+        <button class="btn btn-outline" id="copy-btn">Copy Link</button>
+        <button class="btn btn-primary" id="download-btn">Save QR Code</button>
+    </div>
+    <div id="status" role="status"></div>
+    <button class="close-btn" id="close-btn">Close</button>
+</dialog>
+<script>
+const LINKS = /*__LINKS__*/[];
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[c]);
+}
+function formatDate(date) {
+    if (!date) return "";
+    return new Date(date + "T00:00:00").toLocaleDateString("en-US", {
+        year:"numeric", month:"long", day:"numeric"
+    });
+}
+function validURL(value) {
+    try {
+        const url = new URL(value);
+        return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+    } catch { return ""; }
+}
+const archive = document.getElementById("archive");
+if (LINKS.length) {
+    archive.innerHTML = `<div class="year-header">
+        <div class="year-title">${escapeHTML(LINKS[0].year)}</div>
+        <div class="year-line"></div>
+        <div class="year-count">${String(LINKS.length).padStart(2,"0")} ${LINKS.length === 1 ? "Workshop" : "Workshops"}</div>
+    </div>`;
+}
+LINKS.forEach((item, index) => {
+    const card = document.createElement("article");
+    card.className = "archive-card";
+    const isTBA = item.status === "TBA";
+    const url = validURL(item.url);
+    const dateText = formatDate(item.date);
+    card.innerHTML = `
+        <div class="archive-info">
+            <div class="archive-icon">💡</div>
+            <div class="archive-content">
+                <div class="archive-category">${String(item.number).padStart(2,"0")} / ${escapeHTML(item.category)}</div>
+                <div class="archive-title">${escapeHTML(item.title)}</div>
+                <div class="archive-subtitle">${escapeHTML(item.subtitle)}</div>
+                <div class="archive-meta">${dateText ? escapeHTML(dateText) + " · " : ""}${escapeHTML(item.note)}</div>
+            </div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="actions">${isTBA ? `
+            <div class="pending-material">◷ Details forthcoming</div>
+        ` : url ? `
+            <a class="btn btn-primary" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">View Materials ↗</a>
+            <button class="btn btn-outline qr-button">▦ QR Code</button>
+        ` : `
+            <div class="pending-material">🔒 Materials not publicly available</div>
+        `}</div>`;
+    card.querySelector(".qr-button")?.addEventListener("click", () => showQR(index));
+    archive.appendChild(card);
+});
+const modal = document.getElementById("qr-modal");
+const qr = document.getElementById("qrcode");
+const share = document.getElementById("share-link");
+const status = document.getElementById("status");
+let current = null;
+function showQR(index) {
+    current = LINKS[index];
+    document.getElementById("qr-title").textContent = current.title;
+    share.value = validURL(current.url);
+    qr.innerHTML = ""; status.textContent = "";
+    modal.showModal();
+    if (typeof QRCode === "undefined") {
+        qr.textContent = "QR code library could not be loaded. Please use the link below.";
+        return;
+    }
+    new QRCode(qr, {text: share.value, width: 280, height: 280,
+        colorDark: "#14283f", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M});
+}
+document.getElementById("copy-btn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(share.value); status.textContent = "Link copied."; }
+    catch { share.focus(); share.select(); status.textContent = "Select and copy the link manually."; }
+});
+document.getElementById("download-btn").addEventListener("click", () => {
+    const source = qr.querySelector("canvas");
+    if (!source) { status.textContent = "QR code is not available."; return; }
+    const margin = 40, canvas = document.createElement("canvas");
+    canvas.width = source.width + margin * 2; canvas.height = source.height + margin * 2;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(source,margin,margin);
+    const a = document.createElement("a");
+    a.download = (current.date || current.year) + "_workshop_QR.png";
+    a.href = canvas.toDataURL("image/png"); a.click();
+});
+document.getElementById("close-btn").addEventListener("click", () => modal.close());
+modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+</script>
+</body>
+</html>
+"""
+
+# ==================================================
+# Year tabs — newest year first
+# ==================================================
+years = sorted({item["year"] for item in LINKS}, reverse=True)
+if not years:
+    st.info("No workshop materials available.")
+    st.stop()
+
+tabs = st.tabs([f"〽️ {year}" for year in years])
+for year, tab in zip(years, tabs):
+    with tab:
+        year_links = [item for item in LINKS if item["year"] == year]
+        links_json = json.dumps(year_links, ensure_ascii=False).replace("</", "<\\/")
+        html = HTML_TEMPLATE.replace("/*__LINKS__*/[]", links_json)
+        components.html(html, height=max(700, 240 + len(year_links) * 300), scrolling=True)
