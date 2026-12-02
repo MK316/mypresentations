@@ -456,7 +456,7 @@ st.html("""
     </div>
 
     <div class="footer">
-        m i r a n k i m @ g n u . a c . k r
+        m i r a n k i m @ g n u . a c . k r<br>
         
         <strong>Dept. of English Education</strong><br>
 
