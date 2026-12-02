@@ -93,25 +93,25 @@ CLASSROOMS = [
 st.html("""
 <style>
 .st-key-resource_header {
-    background: linear-gradient(120deg, #204b40, #376b5e);
+    background: linear-gradient(120deg, #641f32, #87354a);
     border-radius: 12px;
     padding: 28px 34px 34px;
     margin-bottom: 12px;
 }
 .archive-header-label {
     font-size: 11px; letter-spacing: 2.5px;
-    color: #e0f2e9; margin-bottom: 18px;
+    color: #f9e4e8; margin-bottom: 18px;
 }
 .archive-gold-line {
     width: 45px; height: 3px;
-    background: #c9d9a1; margin-bottom: 18px;
+    background: #e6b6a1; margin-bottom: 18px;
 }
 .archive-header-title {
     font-size: clamp(28px, 4vw, 38px); font-weight: 600;
     color: white; line-height: 1.3; margin-bottom: 12px;
 }
 .archive-header-description {
-    font-size: 14px; line-height: 1.7; color: #e0f2e9;
+    font-size: 14px; line-height: 1.7; color: #f9e4e8;
 }
 .st-key-resource_header [data-testid="stPageLink"] a {
     background: rgba(255,255,255,.06);
@@ -124,7 +124,7 @@ st.html("""
     color: white !important; font-size: 12px; font-weight: 500;
 }
 .st-key-resource_header [data-testid="stPageLink"] a:hover {
-    background: rgba(255,255,255,.18); border-color: #c9d9a1;
+    background: rgba(255,255,255,.18); border-color: #e6b6a1;
 }
 @media(max-width:700px) {
     .st-key-resource_header { padding: 22px 20px; }
@@ -156,8 +156,8 @@ HTML_TEMPLATE = r"""
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root {
-    --dark: #204b40; --main: #376b5e; --gold: #91b5a0;
-    --gray: #506b60; --border: #d7e5dd; --light: #edf5f0;
+    --dark: #641f32; --main: #87354a; --gold: #c99aa7;
+    --gray: #73535c; --border: #e8d6db; --light: #faf0f2;
 }
 * { box-sizing: border-box; }
 body { margin: 0; padding: 0; font-family: Inter, "Segoe UI", "Noto Sans KR", sans-serif; color: var(--dark); }
@@ -168,7 +168,7 @@ body { margin: 0; padding: 0; font-family: Inter, "Segoe UI", "Noto Sans KR", sa
 .year-line { flex: 1; height: 2px; background: var(--gold); }
 .year-count { font-size: 12px; color: var(--gray); white-space: nowrap; }
 .archive-card { background: white; border: 1px solid var(--border); border-left: 4px solid var(--main); border-radius: 9px; padding: 26px; margin-bottom: 18px; }
-.archive-card:hover { box-shadow: 0 6px 20px rgba(20,40,63,.09); }
+.archive-card:hover { box-shadow: 0 6px 20px rgba(100,31,50,.09); }
 .archive-info { display: flex; gap: 20px; align-items: flex-start; }
 .archive-icon { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; flex-shrink: 0; background: var(--light); border-radius: 8px; font-size: 25px; }
 .archive-content { flex: 1; min-width: 0; }
@@ -366,7 +366,7 @@ semesters = sorted(
 if not semesters:
     st.info("Classroom links coming soon.")
 else:
-    semester_tabs = st.tabs([f"🟢 {semester} {year}" for year, semester in semesters])
+    semester_tabs = st.tabs([f"🔴 {semester} {year}" for year, semester in semesters])
     for (year, semester), tab in zip(semesters, semester_tabs):
         with tab:
             courses = [item for item in classrooms if item["year"] == year and item["semester"] == semester]
