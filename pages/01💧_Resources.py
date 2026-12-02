@@ -413,7 +413,10 @@ def render_section(section):
     components.html(html, height=page_height, scrolling=True)
 
 
-tabs = st.tabs([section["title"] for section in SECTIONS])
+tabs = st.tabs([
+    f'{i + 1}. {section["title"]}'
+    for i, section in enumerate(SECTIONS)
+])
 
 # Digital classroom — nested semester tabs, newest first.
 with tabs[0]:
@@ -427,7 +430,7 @@ with tabs[0]:
         st.info("Classroom links coming soon.")
     else:
         semester_tabs = st.tabs([
-            f"{semester} {year}" for year, semester in semesters
+            f"❄️ {semester} {year}" for year, semester in semesters
         ])
 
         for (year, semester), semester_tab in zip(semesters, semester_tabs):
