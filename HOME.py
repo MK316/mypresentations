@@ -363,7 +363,7 @@ MENUS = [
             "and conference presentations."
         ),
         "label": "Explore presentations →",
-        "page": "pages/02_Presentations.py",
+        "page": "pages/02💧_Presentations.py",
     },
     {
         "key": "academic_workshops",
@@ -375,7 +375,7 @@ MENUS = [
             "and professional development."
         ),
         "label": "Explore workshops →",
-        "page": "pages/03_Workshops.py",
+        "page": "pages/03💧_Workshops.py",
     },
     {
         "key": "academic_resources",
@@ -387,7 +387,7 @@ MENUS = [
             "for continued learning."
         ),
         "label": "Explore resources →",
-        "page": "pages/04_Resources.py",
+        "page": "pages/01💧_Resources.py",
     },
 ]
 
