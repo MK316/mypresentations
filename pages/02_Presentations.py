@@ -101,10 +101,63 @@ LINKS = [
         "year": 2024,
         "date": "2024-05-31",
         "category": "AI & Education",
+        "title": "Digital Transformation of Classroom: Plus Coding",
+        "subtitle": "교육의 디지털 전환: 코딩 더하기",
+        "note": "한국외국어대학교 교육대학원 전문가초청 워크숍 시리즈5: AI, 디지털혁신과 교실의 미래",
+        "url": "https://github.com/MK316/workshops/blob/main/20240531_hufs/readme.md",
+    },
+    # ----------------------------------------------
+    # 2023
+    # ----------------------------------------------
+
+    {
+        "year": 2023,
+        "date": "2023-12-06",
+        "category": "AI & Education",
         "title": "AI가 열어놓은 세상",
         "subtitle": "ChatGPT와 같은 생성형 AI 도구들의 이해",
         "note": "박물관대학 문화교양아카데미 (GNU 도서관)",
-        "url": "https://github.com/MK316/workshops/blob/main/20240531_hufs/readme.md",
+        "url": "",
+    },
+    {
+        "year": 2023,
+        "date": "2023-10-30",
+        "category": "AI & Education",
+        "title": "Digital Proficiency in English Education: What Every Teacher Should Know",
+        "subtitle": "영어교육에서의 디지털문해력: 예비교사가 알아야 할 것은?",
+        "note": "조선대학교 영어교육과",
+        "url": "https://github.com/MK316/workshops/blob/main/2023CSU/readme.md",
+    },
+    {
+        "year": 2023,
+        "date": "2023-05-12",
+        "category": "AI & Education",
+        "title": "AI, Digital Literacy, and Convergence Education",
+        "subtitle": "AI, 디지털문해력, 그리고 융합교육 ",
+        "note": "GNU 인문학연구소",
+        "url": "https://github.com/MK316/workshops/blob/main/20230512_GNU/README.md",
+    },
+    {
+        "year": 2023,
+        "date": "2023-01-26",
+        "category": "AI & Education",
+        "title": "Leveraging the Potential of Spoken data in the AI-Powered Digital Age",
+        "subtitle": "AI 기반 디지털 시대, 구어데이터의 잠재력과 활용",
+        "note": "연세대학교 음성연구실(ILIS)",
+        "url": "https://github.com/MK316/workshops/blob/main/20230126_yonsei/index.md",
+    },
+    # ----------------------------------------------
+    # 2022
+    # ----------------------------------------------
+
+    {
+        "year": 2022,
+        "date": "2022-10-22",
+        "category": "Conference talk",
+        "title": "Introducing Python & R for Language Research and Education",
+        "subtitle": "언어연구 및 교육을 위한 파이썬과 R 소개",
+        "note": "2022 팬코리아영어교육학회 국제학술대회",
+        "url": "https://github.com/MK316/pketa22/blob/main/README.md",
     },
 ]
 
