@@ -14,7 +14,7 @@ st.set_page_config(
 # --------------------------------------------------
 # Custom HTML and CSS
 # --------------------------------------------------
-st.markdown("""
+html = """
 <style>
 
     .academic-home {
@@ -332,4 +332,10 @@ st.markdown("""
 </div>
 
 </div>
-""", unsafe_allow_html=True)
+"""
+
+# Remove leading spaces to prevent Markdown code blocks
+html = "\n".join(line.strip() for line in html.splitlines())
+
+# Render HTML
+st.markdown(html, unsafe_allow_html=True)
