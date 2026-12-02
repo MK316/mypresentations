@@ -38,6 +38,30 @@ LINKS = [
 ]
 
 # Sort by date (newest first)
+# --------------------------------------------------
+# Assign chronological numbers within each year
+# --------------------------------------------------
+
+from datetime import datetime
+
+# Normalize date format (YYYY-MM-DD)
+for item in LINKS:
+    item["date"] = datetime.strptime(
+        item["date"], "%Y-%m-%d"
+    ).strftime("%Y-%m-%d")
+
+# Sort chronologically (oldest first)
+LINKS.sort(key=lambda x: x["date"])
+
+# Assign presentation numbers by year
+year_counts = {}
+
+for item in LINKS:
+    year = item["year"]
+    year_counts[year] = year_counts.get(year, 0) + 1
+    item["number"] = year_counts[year]
+
+# Display newest presentations first
 LINKS.sort(key=lambda x: x["date"], reverse=True)
 
 # --------------------------------------------------
