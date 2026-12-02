@@ -28,7 +28,7 @@ LINKS = [
     },
         {
         "year": 2026,
-        "date": "2026-1-12",
+        "date": "2026-01-12",
         "category": "AI & Education",
         "title": "Bringing Streamlit into Your Classroom",
         "subtitle": "교수자가 만드는 수업 앱",
