@@ -132,17 +132,154 @@ st.html("""
 </style>
 """)
 
+
 with st.container(key="resource_header", border=False):
+
+    # Upper section: Label and HOME button
+
     left, right = st.columns([5, 1])
+
     with left:
-        st.html('<div class="archive-header-label">TEACHING & LEARNING / DIGITAL CLASSROOM</div>')
+        st.html("""
+            <div class="archive-header-label">
+                TEACHING & LEARNING / DIGITAL CLASSROOM
+            </div>
+        """)
+
     with right:
-        st.page_link("HOME.py", label="HOME", icon="🏠")
-    st.html("""
-        <div class="archive-gold-line"></div>
-        <div class="archive-header-title">Digital Classroom</div>
-        <div class="archive-header-description">Access course websites, learning activities, and materials by semester.</div>
-    """)
+        st.page_link(
+            "HOME.py",
+            label="HOME",
+            icon="🏠"
+        )
+
+    # Lower section: Title and live clock
+
+    title_col, clock_col = st.columns(
+        [3, 1],
+        vertical_alignment="bottom"
+    )
+
+    with title_col:
+
+        st.html("""
+            <div class="archive-gold-line"></div>
+
+            <div class="archive-header-title">
+                Digital Classroom
+            </div>
+
+            <div class="archive-header-description">
+                Access course websites, learning activities,
+                and materials by semester.
+            </div>
+        """)
+
+    with clock_col:
+
+        components.html("""
+        <!DOCTYPE html>
+        <html lang="en">
+
+        <head>
+        <meta charset="UTF-8">
+
+        <style>
+
+            body {
+                margin: 0;
+                padding: 0;
+                background: transparent;
+                font-family: "Inter", "Segoe UI", sans-serif;
+            }
+
+            .clock-container {
+                text-align: right;
+                padding: 4px 0;
+            }
+
+            .clock-label {
+                font-size: 10px;
+                letter-spacing: 2px;
+                font-weight: 500;
+                color: #e6b6c3;
+                margin-bottom: 5px;
+            }
+
+            .clock-time {
+                font-size: 25px;
+                font-weight: 500;
+                letter-spacing: 1.5px;
+                font-variant-numeric: tabular-nums;
+                color: #ffffff;
+            }
+
+            .clock-date {
+                font-size: 11px;
+                color: #f9e4e8;
+                margin-top: 5px;
+            }
+
+        </style>
+        </head>
+
+        <body>
+
+        <div class="clock-container">
+
+            <div class="clock-label">
+                SEOUL · KST
+            </div>
+
+            <div class="clock-time" id="clock"></div>
+
+            <div class="clock-date" id="date"></div>
+
+        </div>
+
+        <script>
+
+            const timeFormatter = new Intl.DateTimeFormat(
+                "en-GB", {
+                    timeZone: "Asia/Seoul",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hourCycle: "h23"
+                }
+            );
+
+            const dateFormatter = new Intl.DateTimeFormat(
+                "en-US", {
+                    timeZone: "Asia/Seoul",
+                    weekday: "long",
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                }
+            );
+
+            function updateClock() {
+
+                const now = new Date();
+
+                document.getElementById("clock").textContent =
+                    timeFormatter.format(now);
+
+                document.getElementById("date").textContent =
+                    dateFormatter.format(now);
+
+            }
+
+            updateClock();
+
+            setInterval(updateClock, 1000);
+
+        </script>
+
+        </body>
+        </html>
+        """, height=90, scrolling=False)
 
 # ==================================================
 # Self-contained HTML template (no separate asset needed)
