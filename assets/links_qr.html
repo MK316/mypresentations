@@ -583,20 +583,30 @@ years.forEach(year => {
             <div class="card-divider"></div>
 
             <div class="actions">
-
-                <a class="btn btn-primary"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   href="${escapeHTML(talk.url)}">
-                    ${slideIcon}
-                    View Slides ↗
-                </a>
-
-                <button class="btn btn-outline qr-button">
-                    ${qrIcon}
-                    QR Code
-                </button>
-
+            
+                ${talk.url && talk.url.trim() ? `
+            
+                    <a class="btn btn-primary"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       href="${escapeHTML(talk.url)}">
+                        ${slideIcon}
+                        View Slides ↗
+                    </a>
+            
+                    <button class="btn btn-outline qr-button">
+                        ${qrIcon}
+                        QR Code
+                    </button>
+            
+                ` : `
+            
+                    <div class="private-material">
+                        🔒 Materials not publicly available
+                    </div>
+            
+                `}
+            
             </div>
         `;
 
