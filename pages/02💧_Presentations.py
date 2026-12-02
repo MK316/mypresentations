@@ -267,6 +267,7 @@ LINKS = [
         "subtitle": "가르치는 자에서 다시 배우는 자로",
         "note": "2026 하반기 정책포럼",
         "url": "https://docs.google.com/presentation/d/1powkuMYa4ikh8UOUwWMd-p0GqULPy3I-KdQ81ALZWj0/edit?usp=sharing",
+        "image":"https://raw.githubusercontent.com/MK316/mypresentations/refs/heads/main/assets/poster261203.jpe",
     },
     {
         "year": 2026,
