@@ -221,7 +221,7 @@ if not years:
     st.stop()
 
 # tabs = st.tabs([str(year) for year in years])
-tabs = st.tabs([f"💦 {year}" for year in years])
+tabs = st.tabs([f"〽️ {year}" for year in years])
 
 # ==================================================
 # Render presentations by year
