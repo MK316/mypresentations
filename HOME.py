@@ -23,6 +23,8 @@ st.markdown("""
         font-family: "Inter", "Segoe UI", sans-serif;
     }
 
+    /* Hero section */
+
     .academic-home .hero {
         background: linear-gradient(
             120deg, #14283f 0%, #25435f 100%
@@ -72,6 +74,8 @@ st.markdown("""
         color: #edf2f7;
     }
 
+    /* Introduction */
+
     .academic-home .intro {
         padding: 5px 4px 20px 4px;
     }
@@ -88,6 +92,8 @@ st.markdown("""
         opacity: 0.85;
     }
 
+    /* Navigation cards */
+
     .academic-home .resource-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -95,19 +101,34 @@ st.markdown("""
         margin: 10px 0 26px 0;
     }
 
-    .academic-home .resource-card {
+    .academic-home a.resource-card {
+        display: flex;
+        flex-direction: column;
         background: #f3f6f9;
         border: 1px solid #e1e6ed;
         border-top: 3px solid #294d70;
         border-radius: 8px;
         padding: 24px 22px;
+        text-decoration: none !important;
+        color: #1d3854 !important;
+        cursor: pointer;
         transition: transform 0.2s ease,
-                    box-shadow 0.2s ease;
+                    box-shadow 0.2s ease,
+                    background 0.2s ease,
+                    border-color 0.2s ease;
     }
 
-    .academic-home .resource-card:hover {
+    .academic-home a.resource-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 6px 16px rgba(20,40,63,0.08);
+        box-shadow: 0 6px 16px rgba(20,40,63,0.12);
+        background: #eaf0f6;
+        border-top-color: #c4a46c;
+        text-decoration: none !important;
+    }
+
+    .academic-home a.resource-card:focus-visible {
+        outline: 3px solid #c4a46c;
+        outline-offset: 3px;
     }
 
     .academic-home .resource-number {
@@ -134,7 +155,33 @@ st.markdown("""
         font-size: 14px;
         line-height: 1.7;
         color: #58697a;
+        flex-grow: 1;
     }
+
+    /* Navigation text and arrow */
+
+    .academic-home .resource-link {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #dce3eb;
+        margin-top: 22px;
+        padding-top: 15px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #294d70;
+    }
+
+    .academic-home .resource-arrow {
+        font-size: 22px;
+        transition: transform 0.2s ease;
+    }
+
+    .academic-home .resource-card:hover .resource-arrow {
+        transform: translateX(5px);
+    }
+
+    /* Navigation guide */
 
     .academic-home .navigation-note {
         border: 1px solid #a9b6c477;
@@ -145,6 +192,8 @@ st.markdown("""
         line-height: 1.7;
         margin: 24px 0;
     }
+
+    /* Footer */
 
     .academic-home .footer {
         border-top: 1px solid #a9b6c477;
@@ -162,6 +211,8 @@ st.markdown("""
         margin-top: 14px;
     }
 
+    /* Responsive design */
+
     @media (max-width: 700px) {
         .academic-home .resource-grid {
             grid-template-columns: 1fr;
@@ -175,6 +226,8 @@ st.markdown("""
 </style>
 
 <div class="academic-home">
+
+<!-- Hero section -->
 
 <div class="hero">
     <div class="hero-label">
@@ -192,6 +245,8 @@ st.markdown("""
     </div>
 </div>
 
+<!-- Introduction -->
+
 <div class="intro">
     <div class="intro-title">
         A Space for Academic Exchange
@@ -204,8 +259,13 @@ st.markdown("""
     </div>
 </div>
 
+<!-- Navigation cards -->
+
 <div class="resource-grid">
-    <div class="resource-card">
+
+    <a class="resource-card"
+       href="./Presentations"
+       target="_self">
         <div class="resource-number">01 / SHARE</div>
         <div class="resource-icon">📊</div>
         <div class="resource-title">Presentations</div>
@@ -213,8 +273,15 @@ st.markdown("""
             Academic talks, invited lectures,
             and conference presentations.
         </div>
-    </div>
-    <div class="resource-card">
+        <div class="resource-link">
+            Explore presentations
+            <span class="resource-arrow">→</span>
+        </div>
+    </a>
+
+    <a class="resource-card"
+       href="./Workshops"
+       target="_self">
         <div class="resource-number">02 / EXPLORE</div>
         <div class="resource-icon">💡</div>
         <div class="resource-title">Workshops</div>
@@ -222,8 +289,15 @@ st.markdown("""
             Hands-on learning, interactive sessions,
             and professional development.
         </div>
-    </div>
-    <div class="resource-card">
+        <div class="resource-link">
+            Explore workshops
+            <span class="resource-arrow">→</span>
+        </div>
+    </a>
+
+    <a class="resource-card"
+       href="./Resources"
+       target="_self">
         <div class="resource-number">03 / LEARN</div>
         <div class="resource-icon">📚</div>
         <div class="resource-title">Resources</div>
@@ -231,14 +305,23 @@ st.markdown("""
             Selected materials and digital tools
             for continued learning.
         </div>
-    </div>
+        <div class="resource-link">
+            Explore resources
+            <span class="resource-arrow">→</span>
+        </div>
+    </a>
+
 </div>
+
+<!-- Navigation guide -->
 
 <div class="navigation-note">
     <strong>Getting Started</strong><br>
-    Select a session from the sidebar to access
-    its presentation materials.
+    Select a category above or use the sidebar
+    to explore academic materials.
 </div>
+
+<!-- Footer -->
 
 <div class="footer">
     <strong>Department of English Education</strong><br>
