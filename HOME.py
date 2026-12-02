@@ -29,7 +29,9 @@ st.html("""
         box-sizing: border-box;
     }
 
-    /* Hero section */
+    /* ==========================================
+       Hero section
+       ========================================== */
 
     .academic-home .hero {
         background: linear-gradient(
@@ -80,7 +82,9 @@ st.html("""
         color: #edf2f7;
     }
 
-    /* Introduction */
+    /* ==========================================
+       Introduction
+       ========================================== */
 
     .academic-home .intro {
         padding: 5px 4px 20px 4px;
@@ -98,32 +102,77 @@ st.html("""
         opacity: 0.85;
     }
 
-    /* Navigation card containers */
+    /* ==========================================
+       Color Themes
+       ========================================== */
+
+    /* Presentations: Deep Navy */
+
+    .st-key-academic_presentations {
+        --card-bg: #f3f6f9;
+        --card-hover: #eaf0f6;
+        --card-border: #dce3eb;
+        --card-accent: #294d70;
+        --card-title: #1d3854;
+        --card-text: #58697a;
+        --card-label: #8b744b;
+        --link-hover: #dce6ef;
+    }
+
+    /* Workshops: Burnt Orange */
+
+    .st-key-academic_workshops {
+        --card-bg: #fdf5ed;
+        --card-hover: #faecdf;
+        --card-border: #eaded3;
+        --card-accent: #b65b24;
+        --card-title: #91451e;
+        --card-text: #79685c;
+        --card-label: #b65b24;
+        --link-hover: #f3dfcc;
+    }
+
+    /* Resources: Deep Green */
+
+    .st-key-academic_resources {
+        --card-bg: #edf5f0;
+        --card-hover: #e4efe8;
+        --card-border: #d7e5dd;
+        --card-accent: #376b5e;
+        --card-title: #204b40;
+        --card-text: #506b60;
+        --card-label: #376b5e;
+        --link-hover: #d5e8dc;
+    }
+
+    /* ==========================================
+       Navigation card containers
+       ========================================== */
 
     .st-key-academic_presentations,
     .st-key-academic_workshops,
     .st-key-academic_resources {
-        background: #f3f6f9;
-        border: 1px solid #e1e6ed;
-        border-top: 3px solid #294d70;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-top: 4px solid var(--card-accent);
         border-radius: 8px;
         padding: 22px 20px 16px 20px;
         transition: transform 0.2s ease,
                     box-shadow 0.2s ease,
-                    background 0.2s ease,
-                    border-color 0.2s ease;
+                    background 0.2s ease;
     }
 
     .st-key-academic_presentations:hover,
     .st-key-academic_workshops:hover,
     .st-key-academic_resources:hover {
         transform: translateY(-4px);
-        box-shadow: 0 6px 16px rgba(20,40,63,0.12);
-        background: #eaf0f6;
-        border-top-color: #c4a46c;
+        box-shadow: 0 6px 16px rgba(20,40,63,0.10);
+        background: var(--card-hover);
     }
 
-    /* Navigation card contents */
+    /* ==========================================
+       Navigation card contents
+       ========================================== */
 
     .academic-card {
         font-family: "Inter", "Segoe UI", sans-serif;
@@ -135,7 +184,7 @@ st.html("""
     .academic-card .resource-number {
         font-size: 11px;
         letter-spacing: 2px;
-        color: #8b744b;
+        color: var(--card-label);
         font-weight: 600;
         margin-bottom: 14px;
     }
@@ -148,32 +197,34 @@ st.html("""
     .academic-card .resource-title {
         font-size: 19px;
         font-weight: 600;
-        color: #1d3854;
+        color: var(--card-title);
         margin-bottom: 10px;
     }
 
     .academic-card .resource-description {
         font-size: 14px;
         line-height: 1.7;
-        color: #58697a;
+        color: var(--card-text);
         padding-bottom: 18px;
         flex-grow: 1;
     }
 
     .academic-card .resource-divider {
         height: 1px;
-        background: #dce3eb;
+        background: var(--card-border);
         margin-top: auto;
         margin-bottom: 4px;
     }
 
-    /* Native Streamlit page links */
+    /* ==========================================
+       Native Streamlit page links
+       ========================================== */
 
     .st-key-academic_presentations [data-testid="stPageLink"] a,
     .st-key-academic_workshops [data-testid="stPageLink"] a,
     .st-key-academic_resources [data-testid="stPageLink"] a {
         background: transparent;
-        color: #294d70 !important;
+        color: var(--card-accent) !important;
         font-size: 13px;
         font-weight: 600;
         border-radius: 5px;
@@ -182,14 +233,24 @@ st.html("""
         transition: background 0.2s ease;
     }
 
+    .st-key-academic_presentations [data-testid="stPageLink"] a p,
+    .st-key-academic_workshops [data-testid="stPageLink"] a p,
+    .st-key-academic_resources [data-testid="stPageLink"] a p {
+        color: var(--card-accent) !important;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
     .st-key-academic_presentations [data-testid="stPageLink"] a:hover,
     .st-key-academic_workshops [data-testid="stPageLink"] a:hover,
     .st-key-academic_resources [data-testid="stPageLink"] a:hover {
-        background: #dce6ef;
-        color: #14283f !important;
+        background: var(--link-hover);
+        color: var(--card-title) !important;
     }
 
-    /* Navigation guide */
+    /* ==========================================
+       Navigation guide
+       ========================================== */
 
     .academic-home .navigation-note {
         border: 1px solid #a9b6c477;
@@ -201,7 +262,9 @@ st.html("""
         margin: 24px 0;
     }
 
-    /* Footer */
+    /* ==========================================
+       Footer
+       ========================================== */
 
     .academic-home .footer {
         border-top: 1px solid #a9b6c477;
@@ -219,7 +282,9 @@ st.html("""
         margin-top: 14px;
     }
 
-    /* Responsive design */
+    /* ==========================================
+       Responsive design
+       ========================================== */
 
     @media (max-width: 700px) {
 
