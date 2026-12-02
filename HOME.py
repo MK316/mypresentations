@@ -317,7 +317,7 @@ st.html("""
         <div class="gold-line"></div>
 
         <div class="hero-title">
-            Academic Presentation Hub
+            MK316's Academic Presentation Hub
         </div>
 
         <div class="hero-subtitle">
