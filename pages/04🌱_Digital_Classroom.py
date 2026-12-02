@@ -366,7 +366,7 @@ semesters = sorted(
 if not semesters:
     st.info("Classroom links coming soon.")
 else:
-    semester_tabs = st.tabs([f"🔴 {semester} {year}" for year, semester in semesters])
+    semester_tabs = st.tabs([f"🍃 {semester} {year}" for year, semester in semesters])
     for (year, semester), tab in zip(semesters, semester_tabs):
         with tab:
             courses = [item for item in classrooms if item["year"] == year and item["semester"] == semester]
