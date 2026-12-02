@@ -4,6 +4,7 @@ import streamlit as st
 # --------------------------------------------------
 # Page Configuration
 # --------------------------------------------------
+
 st.set_page_config(
     page_title="Academic Presentation Hub",
     page_icon="🎓",
@@ -12,8 +13,9 @@ st.set_page_config(
 )
 
 # --------------------------------------------------
-# Custom HTML and CSS
+# HTML and CSS
 # --------------------------------------------------
+
 html = """
 <style>
 
@@ -21,6 +23,10 @@ html = """
         max-width: 1100px;
         margin: 0 auto;
         font-family: "Inter", "Segoe UI", sans-serif;
+    }
+
+    .academic-home * {
+        box-sizing: border-box;
     }
 
     /* Hero section */
@@ -99,11 +105,14 @@ html = """
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 18px;
         margin: 10px 0 26px 0;
+        align-items: stretch;
     }
 
     .academic-home a.resource-card {
         display: flex;
         flex-direction: column;
+        min-width: 0;
+        min-height: 280px;
         background: #f3f6f9;
         border: 1px solid #e1e6ed;
         border-top: 3px solid #294d70;
@@ -132,6 +141,7 @@ html = """
     }
 
     .academic-home .resource-number {
+        display: block;
         font-size: 11px;
         letter-spacing: 2px;
         color: #8b744b;
@@ -140,11 +150,13 @@ html = """
     }
 
     .academic-home .resource-icon {
+        display: block;
         font-size: 26px;
         margin-bottom: 12px;
     }
 
     .academic-home .resource-title {
+        display: block;
         font-size: 19px;
         font-weight: 600;
         color: #1d3854;
@@ -152,10 +164,12 @@ html = """
     }
 
     .academic-home .resource-description {
+        display: block;
         font-size: 14px;
         line-height: 1.7;
         color: #58697a;
         flex-grow: 1;
+        padding-bottom: 22px;
     }
 
     /* Navigation text and arrow */
@@ -164,8 +178,9 @@ html = """
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 8px;
         border-top: 1px solid #dce3eb;
-        margin-top: 22px;
+        margin-top: auto;
         padding-top: 15px;
         font-size: 12px;
         font-weight: 600;
@@ -173,6 +188,7 @@ html = """
     }
 
     .academic-home .resource-arrow {
+        display: inline-block;
         font-size: 22px;
         transition: transform 0.2s ease;
     }
@@ -214,128 +230,134 @@ html = """
     /* Responsive design */
 
     @media (max-width: 700px) {
+
         .academic-home .resource-grid {
             grid-template-columns: 1fr;
+        }
+
+        .academic-home a.resource-card {
+            min-height: 230px;
         }
 
         .academic-home .hero {
             padding: 32px 24px;
         }
+
     }
 
 </style>
 
 <div class="academic-home">
 
-<!-- Hero section -->
+    <!-- Hero section -->
 
-<div class="hero">
-    <div class="hero-label">
-        ACADEMIC RESOURCES / FACULTY PORTAL
-    </div>
-    <div class="gold-line"></div>
-    <div class="hero-title">
-        Academic Presentation Hub
-    </div>
-    <div class="hero-subtitle">
-        Workshops · Lectures · Academic Talks
-    </div>
-    <div class="hero-motto">
-        Connecting knowledge, practice, and innovation.
-    </div>
-</div>
-
-<!-- Introduction -->
-
-<div class="intro">
-    <div class="intro-title">
-        A Space for Academic Exchange
-    </div>
-    <div class="intro-text">
-        This platform brings together presentation materials,
-        workshop resources, and academic discussions to support
-        professional learning, collaboration, and the exploration
-        of new ideas in education.
-    </div>
-</div>
-
-<!-- Navigation cards -->
-
-<div class="resource-grid">
-
-    <a class="resource-card"
-       href="./Presentations"
-       target="_self">
-        <div class="resource-number">01 / SHARE</div>
-        <div class="resource-icon">📊</div>
-        <div class="resource-title">Presentations</div>
-        <div class="resource-description">
-            Academic talks, invited lectures,
-            and conference presentations.
+    <div class="hero">
+        <div class="hero-label">
+            ACADEMIC RESOURCES / FACULTY PORTAL
         </div>
-        <div class="resource-link">
-            Explore presentations
-            <span class="resource-arrow">→</span>
+
+        <div class="gold-line"></div>
+
+        <div class="hero-title">
+            Academic Presentation Hub
         </div>
-    </a>
 
-    <a class="resource-card"
-       href="./Workshops"
-       target="_self">
-        <div class="resource-number">02 / EXPLORE</div>
-        <div class="resource-icon">💡</div>
-        <div class="resource-title">Workshops</div>
-        <div class="resource-description">
-            Hands-on learning, interactive sessions,
-            and professional development.
+        <div class="hero-subtitle">
+            Workshops · Lectures · Academic Talks
         </div>
-        <div class="resource-link">
-            Explore workshops
-            <span class="resource-arrow">→</span>
+
+        <div class="hero-motto">
+            Connecting knowledge, practice, and innovation.
         </div>
-    </a>
-
-    <a class="resource-card"
-       href="./Resources"
-       target="_self">
-        <div class="resource-number">03 / LEARN</div>
-        <div class="resource-icon">📚</div>
-        <div class="resource-title">Resources</div>
-        <div class="resource-description">
-            Selected materials and digital tools
-            for continued learning.
-        </div>
-        <div class="resource-link">
-            Explore resources
-            <span class="resource-arrow">→</span>
-        </div>
-    </a>
-
-</div>
-
-<!-- Navigation guide -->
-
-<div class="navigation-note">
-    <strong>Getting Started</strong><br>
-    Select a category above or use the sidebar
-    to explore academic materials.
-</div>
-
-<!-- Footer -->
-
-<div class="footer">
-    <strong>Department of English Education</strong><br>
-    Gyeongsang National University
-    <div class="footer-motto">
-        TEACHING · RESEARCH · ACADEMIC ENGAGEMENT
     </div>
-</div>
+
+    <!-- Introduction -->
+
+    <div class="intro">
+        <div class="intro-title">
+            A Space for Academic Exchange
+        </div>
+
+        <div class="intro-text">
+            This platform brings together presentation materials,
+            workshop resources, and academic discussions to support
+            professional learning, collaboration, and the exploration
+            of new ideas in education.
+        </div>
+    </div>
+
+    <!-- Navigation cards -->
+
+    <div class="resource-grid">
+
+        <a class="resource-card" href="./Presentations" target="_self">
+            <span class="resource-number">01 / SHARE</span>
+            <span class="resource-icon">📊</span>
+            <span class="resource-title">Presentations</span>
+            <span class="resource-description">
+                Academic talks, invited lectures,
+                and conference presentations.
+            </span>
+            <span class="resource-link">
+                <span>Explore presentations</span>
+                <span class="resource-arrow">→</span>
+            </span>
+        </a>
+
+        <a class="resource-card" href="./Workshops" target="_self">
+            <span class="resource-number">02 / EXPLORE</span>
+            <span class="resource-icon">💡</span>
+            <span class="resource-title">Workshops</span>
+            <span class="resource-description">
+                Hands-on learning, interactive sessions,
+                and professional development.
+            </span>
+            <span class="resource-link">
+                <span>Explore workshops</span>
+                <span class="resource-arrow">→</span>
+            </span>
+        </a>
+
+        <a class="resource-card" href="./Resources" target="_self">
+            <span class="resource-number">03 / LEARN</span>
+            <span class="resource-icon">📚</span>
+            <span class="resource-title">Resources</span>
+            <span class="resource-description">
+                Selected materials and digital tools
+                for continued learning.
+            </span>
+            <span class="resource-link">
+                <span>Explore resources</span>
+                <span class="resource-arrow">→</span>
+            </span>
+        </a>
+
+    </div>
+
+    <!-- Navigation guide -->
+
+    <div class="navigation-note">
+        <strong>Getting Started</strong><br>
+        Select a category above or use the sidebar
+        to explore academic materials.
+    </div>
+
+    <!-- Footer -->
+
+    <div class="footer">
+        <strong>Department of English Education</strong><br>
+        Gyeongsang National University
+
+        <div class="footer-motto">
+            TEACHING · RESEARCH · ACADEMIC ENGAGEMENT
+        </div>
+    </div>
 
 </div>
 """
 
-# Remove leading spaces to prevent Markdown code blocks
-html = "\n".join(line.strip() for line in html.splitlines())
+# --------------------------------------------------
+# Render HTML directly (without Markdown parsing)
+# --------------------------------------------------
 
-# Render HTML
-st.markdown(html, unsafe_allow_html=True)
+st.html(html)
