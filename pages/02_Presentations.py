@@ -123,7 +123,7 @@ if not years:
     st.info("No presentations available.")
     st.stop()
 
-tabs = st.tabs([str(year) for year in years])
+# tabs = st.tabs([str(year) for year in years])
 tabs = st.tabs([f"💦 {year}" for year in years])
 
 # ==================================================
