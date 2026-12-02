@@ -457,7 +457,8 @@ st.html("""
 
     <div class="footer">
         m i r a n k i m @ g n u . a c . k r
-        <strong>Department of English Education</strong><br>
+        
+        <strong>Dept. of English Education</strong><br>
 
         Gyeongsang National University
         
