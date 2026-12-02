@@ -68,7 +68,7 @@ st.html("""
 
     .welcome-home .journey {
         display: block;
-        width: min(100%, 354px);
+        width: min(100%, 283px);
         height: auto;
         margin: 20px auto 18px;
         background: white;
@@ -92,10 +92,7 @@ st.html("""
     /* ---------- Small QR code (top-left) ---------- */
 
     .qr-home {
-        position: fixed;
-        right: 18px;
-        bottom: 16px;
-        z-index: 1000000;
+        margin-top: 22px;
     }
 
     .qr-home summary {
@@ -196,37 +193,6 @@ st.html("""
     }
 </style>
 """)
-
-# --------------------------------------------------
-# QR code (fixed, bottom-right; click to enlarge)
-# --------------------------------------------------
-
-if QR_PATH.is_file():
-
-    qr_data = base64.b64encode(
-        QR_PATH.read_bytes()
-    ).decode("ascii")
-
-    st.html(f"""
-    <details class="qr-home">
-        <summary title="Click to enlarge">
-            <img class="qr-small"
-                 src="data:image/png;base64,{qr_data}"
-                 alt="QR code for {APP_URL}">
-            <span class="qr-hint">SCAN ME</span>
-        </summary>
-
-        <div class="qr-overlay">
-            <div class="qr-card">
-                <img class="qr-large"
-                     src="data:image/png;base64,{qr_data}"
-                     alt="QR code for {APP_URL}">
-                <div class="qr-url">{APP_URL}</div>
-                <div class="qr-close">Click anywhere to close</div>
-            </div>
-        </div>
-    </details>
-    """)
 
 # --------------------------------------------------
 # Live Clock — Seoul, South Korea (KST)
@@ -358,6 +324,40 @@ else:
     image_html = ""
 
 # --------------------------------------------------
+# QR code (below the subtitle; click to enlarge)
+# --------------------------------------------------
+
+if QR_PATH.is_file():
+
+    qr_data = base64.b64encode(
+        QR_PATH.read_bytes()
+    ).decode("ascii")
+
+    qr_html = f"""
+    <details class="qr-home">
+        <summary title="Click to enlarge">
+            <img class="qr-small"
+                 src="data:image/png;base64,{qr_data}"
+                 alt="QR code for {APP_URL}">
+            <span class="qr-hint">SCAN ME</span>
+        </summary>
+
+        <div class="qr-overlay">
+            <div class="qr-card">
+                <img class="qr-large"
+                     src="data:image/png;base64,{qr_data}"
+                     alt="QR code for {APP_URL}">
+                <div class="qr-url">{APP_URL}</div>
+                <div class="qr-close">Click anywhere to close</div>
+            </div>
+        </div>
+    </details>
+    """
+
+else:
+    qr_html = ""
+
+# --------------------------------------------------
 # Welcome Page
 # --------------------------------------------------
 
@@ -375,6 +375,8 @@ st.html(f"""
     <div class="subtitle">
         A space to learn, share, and explore.
     </div>
+
+    {qr_html}
 
 </div>
 """)
