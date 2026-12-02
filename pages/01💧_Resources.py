@@ -1,5 +1,4 @@
 import json
-from datetime import datetime
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -7,19 +6,42 @@ import streamlit.components.v1 as components
 st.set_page_config(page_title="Resources", page_icon="📚", layout="wide")
 
 # ==================================================
-# Archive data — add entries here, grouped by year.
-# Replace the TBA entry when actual materials are ready.
+# UPDATE HERE — edit only these three lists.
+# Empty URLs show a neutral "Coming soon" message.
 # ==================================================
-LINKS = [
+
+# 1. Digital classroom — newest semester appears first.
+# semester: Spring / Summer / Fall / Winter
+CLASSROOMS = [
     {
         "year": 2026,
-        "date": "",
-        "category": "FORTHCOMING RESOURCE",
-        "title": "TBA",
-        "subtitle": "To Be Announced",
-        "note": "Selected resources will be available here.",
+        "semester": "Fall",
+        "title": "Digital Literacy and English Education",
+        "description": "Course materials, learning activities, and projects.",
+        "url": "",  # Add the classroom Streamlit URL here.
+    },
+]
+
+# 2. App gallery — newest entry first (insert at top).
+APPS = [
+    # Example entry; replace with your actual app information.
+    {
+        "title": "Sample Learning App",
+        "description": "A sample educational app. Details forthcoming.",
         "url": "",
-        "status": "TBA",
+    },
+]
+
+# 3. Online Resources — newest entry first (insert at top).
+# type: YouTube / AI Literacy / Article / Guide / Website / News
+ONLINE_RESOURCES = [
+    {
+        "type": "AI Literacy",
+        "title": "Recommended Learning Resource",
+        "description": "Selected resources for continued learning. Details forthcoming.",
+        "url": "",
+        # "source": "Optional source or author",
+        # "date": "2026-12-02",  # Optional date added (YYYY-MM-DD)
     },
 ]
 
@@ -81,21 +103,6 @@ with st.container(key="resource_header", border=False):
     """)
 
 # ==================================================
-# Chronological numbering (within each year)
-# ==================================================
-for item in LINKS:
-    if item.get("date"):
-        item["date"] = datetime.strptime(item["date"], "%Y-%m-%d").strftime("%Y-%m-%d")
-
-LINKS.sort(key=lambda item: item.get("date") or "9999-12-31")
-year_counts = {}
-for item in LINKS:
-    year = item["year"]
-    year_counts[year] = year_counts.get(year, 0) + 1
-    item["number"] = year_counts[year]
-LINKS.sort(key=lambda item: item.get("date") or "9999-12-31", reverse=True)
-
-# ==================================================
 # Self-contained HTML template (no separate asset needed)
 # ==================================================
 HTML_TEMPLATE = r"""
@@ -113,7 +120,9 @@ HTML_TEMPLATE = r"""
 * { box-sizing: border-box; }
 body { margin: 0; padding: 0; font-family: Inter, "Segoe UI", "Noto Sans KR", sans-serif; color: var(--dark); }
 .year-header { display: flex; align-items: center; gap: 20px; margin: 16px 0 22px; }
-.year-title { font-size: 30px; font-weight: 600; }
+.year-title { font-size: clamp(20px, 3vw, 28px); font-weight: 600; }
+.section-intro { margin: -8px 0 22px; }
+.semester-heading { font-size: 19px; color: var(--main); margin: 24px 0 12px; }
 .year-line { flex: 1; height: 2px; background: var(--gold); }
 .year-count { font-size: 12px; color: var(--gray); white-space: nowrap; }
 .archive-card { background: white; border: 1px solid var(--border); border-left: 4px solid var(--main); border-radius: 9px; padding: 26px; margin-bottom: 18px; }
@@ -151,6 +160,7 @@ dialog::backdrop { background: rgba(10,25,40,.72); }
 @media(max-width:600px) {
     .archive-card { padding: 18px; } .archive-info { gap: 12px; }
     .archive-icon { width: 42px; height: 42px; font-size: 20px; }
+    .year-header { gap: 8px; flex-wrap: wrap; }
     .archive-title { font-size: 19px; } .actions { flex-direction: column; }
     dialog { padding: 18px; }
 }
@@ -177,7 +187,8 @@ dialog::backdrop { background: rgba(10,25,40,.72); }
     <button class="close-btn" id="close-btn">Close</button>
 </dialog>
 <script>
-const LINKS = /*__LINKS__*/[];
+const DATA = /*__DATA__*/{};
+const LINKS = DATA.items;
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, c => ({
         "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
@@ -196,37 +207,52 @@ function validURL(value) {
     } catch { return ""; }
 }
 const archive = document.getElementById("archive");
-if (LINKS.length) {
-    archive.innerHTML = `<div class="year-header">
-        <div class="year-title">${escapeHTML(LINKS[0].year)}</div>
-        <div class="year-line"></div>
-        <div class="year-count">${String(LINKS.length).padStart(2,"0")} ${LINKS.length === 1 ? "Resource" : "Resources"}</div>
-    </div>`;
+const heading = document.createElement("div");
+heading.className = "year-header";
+heading.innerHTML = `<div class="year-title">${escapeHTML(DATA.title)}</div>
+    <div class="year-line"></div>
+    <div class="year-count">${LINKS.length} ${escapeHTML(DATA.countLabel)}</div>`;
+archive.appendChild(heading);
+const intro = document.createElement("p");
+intro.className = "archive-meta section-intro";
+intro.textContent = DATA.description;
+archive.appendChild(intro);
+if (!LINKS.length) {
+    const empty = document.createElement("div");
+    empty.className = "pending-material";
+    empty.textContent = "More resources coming soon.";
+    archive.appendChild(empty);
 }
+let previousGroup = null;
 LINKS.forEach((item, index) => {
+    if (item.group && item.group !== previousGroup) {
+        const group = document.createElement("h2");
+        group.className = "semester-heading";
+        group.textContent = item.group;
+        archive.appendChild(group);
+        previousGroup = item.group;
+    }
     const card = document.createElement("article");
     card.className = "archive-card";
-    const isTBA = item.status === "TBA";
     const url = validURL(item.url);
     const dateText = formatDate(item.date);
+    const metadata = [item.source, dateText].filter(Boolean).map(escapeHTML).join(" · ");
     card.innerHTML = `
         <div class="archive-info">
-            <div class="archive-icon">📚</div>
+            <div class="archive-icon">${escapeHTML(item.icon || DATA.icon)}</div>
             <div class="archive-content">
-                <div class="archive-category">${String(item.number).padStart(2,"0")} / ${escapeHTML(item.category)}</div>
+                <div class="archive-category">${escapeHTML(item.type || DATA.label)}</div>
                 <div class="archive-title">${escapeHTML(item.title)}</div>
-                <div class="archive-subtitle">${escapeHTML(item.subtitle)}</div>
-                <div class="archive-meta">${dateText ? escapeHTML(dateText) + " · " : ""}${escapeHTML(item.note)}</div>
+                <div class="archive-subtitle">${escapeHTML(item.description)}</div>
+                ${metadata ? `<div class="archive-meta">${metadata}</div>` : ""}
             </div>
         </div>
         <div class="card-divider"></div>
-        <div class="actions">${isTBA ? `
-            <div class="pending-material">◷ Details forthcoming</div>
-        ` : url ? `
-            <a class="btn btn-primary" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">Open Resource ↗</a>
+        <div class="actions">${url ? `
+            <a class="btn btn-primary" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.button || DATA.button)} ↗</a>
             <button class="btn btn-outline qr-button">▦ QR Code</button>
         ` : `
-            <div class="pending-material">🔒 Materials not publicly available</div>
+            <div class="pending-material">${item.status === "private" ? "🔒 Materials not publicly available" : "◷ Link coming soon"}</div>
         `}</div>`;
     card.querySelector(".qr-button")?.addEventListener("click", () => showQR(index));
     archive.appendChild(card);
@@ -262,7 +288,7 @@ document.getElementById("download-btn").addEventListener("click", () => {
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(source,margin,margin);
     const a = document.createElement("a");
-    a.download = (current.date || current.year) + "_resource_QR.png";
+    a.download = "resource_QR.png";
     a.href = canvas.toDataURL("image/png"); a.click();
 });
 document.getElementById("close-btn").addEventListener("click", () => modal.close());
@@ -273,17 +299,57 @@ modal.addEventListener("click", e => { if (e.target === modal) modal.close(); })
 """
 
 # ==================================================
-# Year tabs — newest year first
+# Category tabs — fixed order, automatic rendering
 # ==================================================
-years = sorted({item["year"] for item in LINKS}, reverse=True)
-if not years:
-    st.info("No resource materials available.")
-    st.stop()
+semester_order = {"Spring": 1, "Summer": 2, "Fall": 3, "Winter": 4}
+classrooms = sorted(
+    CLASSROOMS,
+    key=lambda item: (item["year"], semester_order.get(item["semester"], 0)),
+    reverse=True,
+)
+classrooms = [
+    {**item, "group": f'{item["year"]} · {item["semester"]} Semester'}
+    for item in classrooms
+]
 
-tabs = st.tabs([f"〽️ {year}" for year in years])
-for year, tab in zip(years, tabs):
+online = []
+for item in ONLINE_RESOURCES:
+    is_video = item.get("type", "").lower() == "youtube"
+    online.append({
+        **item,
+        "icon": "▶️" if is_video else "🔗",
+        "button": "Watch Video" if is_video else "Open Resource",
+    })
+
+SECTIONS = [
+    {
+        "title": "Digital classroom",
+        "description": "Access course websites and learning materials by semester.",
+        "icon": "🎓", "label": "COURSE CLASSROOM",
+        "button": "Enter Classroom", "countLabel": "course(s)",
+        "items": classrooms,
+    },
+    {
+        "title": "App gallery",
+        "description": "Explore sample apps designed for language learning and education.",
+        "icon": "💻", "label": "EDUCATIONAL APP",
+        "button": "Launch App", "countLabel": "app(s)",
+        "items": APPS,
+    },
+    {
+        "title": "Online Resources",
+        "description": "Discover videos, new developments, and selected AI literacy resources.",
+        "icon": "🔗", "label": "ONLINE RESOURCE",
+        "button": "Open Resource", "countLabel": "resource(s)",
+        "items": online,
+    },
+]
+
+tabs = st.tabs([section["title"] for section in SECTIONS])
+for section, tab in zip(SECTIONS, tabs):
     with tab:
-        year_links = [item for item in LINKS if item["year"] == year]
-        links_json = json.dumps(year_links, ensure_ascii=False).replace("</", "<\\/")
-        html = HTML_TEMPLATE.replace("/*__LINKS__*/[]", links_json)
-        components.html(html, height=max(700, 240 + len(year_links) * 300), scrolling=True)
+        payload = json.dumps(section, ensure_ascii=False).replace("</", "<\\/")
+        html = HTML_TEMPLATE.replace("/*__DATA__*/{}", payload)
+        group_count = len({item.get("group") for item in section["items"] if item.get("group")})
+        page_height = max(700, 260 + len(section["items"]) * 270 + group_count * 55)
+        components.html(html, height=page_height, scrolling=True)
