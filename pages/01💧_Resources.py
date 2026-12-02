@@ -13,27 +13,78 @@ st.set_page_config(page_title="Resources", page_icon="📚", layout="wide")
 # 1. Digital classroom — newest semester appears first.
 # semester: Spring / Summer / Fall / Winter
 CLASSROOMS = [
+
+    # ==========================================
+    # 2027 Spring Semester
+    # ==========================================
+
+
+
+    # ==========================================
+    # 2026 Fall Semester
+    # ==========================================
+
     {
         "year": 2026,
         "semester": "Fall",
         "title": "Digital Literacy and English Education",
         "description": "Course materials, learning activities, and projects.",
-        "url": "https://dlclass.streamlit.app",  # Add the classroom Streamlit URL here.
+        "url": "https://dlclass.streamlit.app",
     },
     {
         "year": 2026,
         "semester": "Fall",
         "title": "English Phonology",
         "description": "Course materials, learning activities, and projects.",
-        "url": "https://englishphonology.streamlit.app",  # Add the classroom Streamlit URL here.
+        "url": "https://englishphonology.streamlit.app",
     },
     {
         "year": 2026,
         "semester": "Fall",
         "title": "English Linguistics: Special Topics II",
         "description": "Course materials, learning activities, and projects.",
-        "url": "https://englishlinguistics.streamlit.app",  # Add the classroom Streamlit URL here.
+        "url": "https://englishlinguistics.streamlit.app",
     },
+    {
+        "year": 2026,
+        "semester": "Fall",
+        "title": "Graduate Seminar",
+        "description": "Course materials, learning activities, and projects.",
+        "url": "",
+    },
+    # ==========================================
+    # 2026 Spring Semester
+    # ==========================================
+
+    {
+        "year": 2026,
+        "semester": "Spring",
+        "title": "English Pronunciation",
+        "description": "Course materials, learning activities, and projects.",
+        "url": "https://engpro.streamlit.app",
+    },
+    {
+        "year": 2026,
+        "semester": "Spring",
+        "title": "English Phonetics",
+        "description": "Course materials, learning activities, and projects.",
+        "url": "https://englishphonetics.streamlit.app",
+    },
+    {
+        "year": 2026,
+        "semester": "Spring",
+        "title": "Graduate Course",
+        "description": "Course materials, learning activities, and projects.",
+        "url": "",
+    },
+
+
+    # ==========================================
+    # 2025 Fall Semester
+    # ==========================================
+
+
+
 ]
 
 # 2. App gallery — newest entry first (insert at top).
