@@ -389,6 +389,40 @@ dialog::backdrop {
     font-weight: 500;
     text-align: center;
 }
+/* Optional poster thumbnail */
+
+.talk-poster {
+    display: block;
+    width: 110px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--light);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.talk-poster:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(20,40,63,0.15);
+}
+
+.talk-poster:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.talk-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 600px) {
+    .talk-poster {
+        width: 72px;
+    }
+}
 </style>
 </head>
 
@@ -576,6 +610,19 @@ years.forEach(year => {
                     </div>
 
                 </div>
+
+                ${talk.image && talk.image.trim() ? `
+                    <a class="talk-poster"
+                       href="${escapeHTML(talk.image)}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       title="포스터 원본 보기">
+                        <img src="${escapeHTML(talk.image)}"
+                             alt="${escapeHTML(talk.title)} 포스터"
+                             loading="lazy">
+                    </a>
+                ` : ""}
+
             </div>
 
             <div class="card-divider"></div>
