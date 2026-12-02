@@ -23,6 +23,19 @@ GIF_PATH = (
 )
 
 # --------------------------------------------------
+# QR code image for this page (relative to HOME.py)
+# Points to https://mk316-workshops.streamlit.app/
+# --------------------------------------------------
+
+QR_PATH = (
+    Path(__file__).resolve().parent
+    / "assets"
+    / "qr_home.png"
+)
+
+APP_URL = "https://mk316-workshops.streamlit.app/"
+
+# --------------------------------------------------
 # Minimal white welcome page
 # --------------------------------------------------
 
@@ -75,14 +88,143 @@ st.html("""
         color: #58697a;
         margin-top: 14px;
     }
+
+    /* ---------- Small QR code (top-left) ---------- */
+
+    .qr-home summary {
+        list-style: none;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        cursor: zoom-in;
+        padding: 4px 12px;
+    }
+
+    .qr-home summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .qr-home .qr-small {
+        width: 64px;
+        height: 64px;
+        border: 1px solid #dce3eb;
+        border-radius: 6px;
+        background: #ffffff;
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .qr-home summary:hover .qr-small {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(25, 51, 77, 0.15);
+    }
+
+    .qr-home .qr-hint {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        color: #8795a3;
+        font-family: "Inter", "Segoe UI", sans-serif;
+    }
+
+    /* ---------- Enlarged QR code (overlay) ---------- */
+
+    .qr-home .qr-overlay {
+        display: none;
+    }
+
+    .qr-home[open] .qr-overlay {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        z-index: 1000000;
+        align-items: center;
+        justify-content: center;
+        background: rgba(10, 25, 40, 0.72);
+        pointer-events: none;
+    }
+
+    .qr-home .qr-card {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 28px 28px 20px;
+        text-align: center;
+        box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+        font-family: "Inter", "Segoe UI", sans-serif;
+        color: #19334d;
+    }
+
+    .qr-home .qr-large {
+        width: min(320px, 70vw);
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .qr-home .qr-url {
+        font-size: 13px;
+        color: #58697a;
+        margin-top: 12px;
+    }
+
+    .qr-home .qr-close {
+        font-size: 11px;
+        color: #8795a3;
+        margin-top: 6px;
+    }
+
+    /* When open, the summary covers the whole screen,
+       so a click anywhere closes the enlarged QR code. */
+    .qr-home[open] summary::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 1000001;
+        cursor: zoom-out;
+    }
 </style>
 """)
+
+# --------------------------------------------------
+# Top row: QR code (left) and live clock (right)
+# --------------------------------------------------
+
+qr_col, clock_col = st.columns([1, 3])
+
+with qr_col:
+
+    if QR_PATH.is_file():
+
+        qr_data = base64.b64encode(
+            QR_PATH.read_bytes()
+        ).decode("ascii")
+
+        st.html(f"""
+        <details class="qr-home">
+            <summary title="Click to enlarge">
+                <img class="qr-small"
+                     src="data:image/png;base64,{qr_data}"
+                     alt="QR code for {APP_URL}">
+                <span class="qr-hint">SCAN ME</span>
+            </summary>
+
+            <div class="qr-overlay">
+                <div class="qr-card">
+                    <img class="qr-large"
+                         src="data:image/png;base64,{qr_data}"
+                         alt="QR code for {APP_URL}">
+                    <div class="qr-url">{APP_URL}</div>
+                    <div class="qr-close">Click anywhere to close</div>
+                </div>
+            </div>
+        </details>
+        """)
 
 # --------------------------------------------------
 # Live Clock — Seoul, South Korea (KST)
 # --------------------------------------------------
 
-components.html("""
+with clock_col:
+    components.html("""
 <!DOCTYPE html>
 <html lang="en">
 <head>
