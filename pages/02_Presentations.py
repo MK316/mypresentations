@@ -33,7 +33,24 @@ LINKS = [
         "note": "2026 하반기 정책포럼",
         "url": "https://docs.google.com/presentation/d/1powkuMYa4ikh8UOUwWMd-p0GqULPy3I-KdQ81ALZWj0/edit?usp=sharing",
     },
-
+    {
+        "year": 2026,
+        "date": "2026-07-27",
+        "category": "TCE 특강",
+        "title": "중등임용 특강",
+        "subtitle": "음성-음운-형태론",
+        "note": "한국외국어대학교 영어교육전공",
+        "url": "",
+    },
+        {
+        "year": 2026,
+        "date": "2026-08-24",
+        "category": "TCE 특강",
+        "title": "중등임용 특강",
+        "subtitle": "음성-음운-형태론",
+        "note": "한국교원대학교 영어교육과 (8/24-25)",
+        "url": "",
+    },
     {
         "year": 2026,
         "date": "2026-01-12",
@@ -71,7 +88,24 @@ LINKS = [
     # 2024
     # ----------------------------------------------
 
-
+    {
+        "year": 2024,
+        "date": "2024-12-14",
+        "category": "AI & Education",
+        "title": "AI in Education",
+        "subtitle": "현장교사를 위한 앱개발 사례: Python coding, Gradio, Huggingface, Streamlit",
+        "note": "2024 제1회 경상 디지털교육나눔 한마당: 경상디지털교육자연합(G-DEAL) & GNU",
+        "url": "",
+    },
+    {
+        "year": 2024,
+        "date": "2024-05-31",
+        "category": "AI & Education",
+        "title": "AI가 열어놓은 세상",
+        "subtitle": "ChatGPT와 같은 생성형 AI 도구들의 이해",
+        "note": "박물관대학 문화교양아카데미 (GNU 도서관)",
+        "url": "https://github.com/MK316/workshops/blob/main/20240531_hufs/readme.md",
+    },
 ]
 
 
