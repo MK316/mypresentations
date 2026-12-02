@@ -6,7 +6,7 @@ import streamlit as st
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="Academic Presentation Hub",
+    page_title="MK316's Academic Presentation Hub",
     page_icon="🎓",
     layout="wide",
     initial_sidebar_state="expanded"
