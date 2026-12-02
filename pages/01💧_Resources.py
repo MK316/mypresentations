@@ -6,88 +6,11 @@ import streamlit.components.v1 as components
 st.set_page_config(page_title="Resources", page_icon="📚", layout="wide")
 
 # ==================================================
-# UPDATE HERE — edit only these three lists.
+# UPDATE HERE — edit the data lists below.
 # Empty URLs show a neutral "Coming soon" message.
 # ==================================================
 
-# 1. Digital classroom — newest semester appears first.
-# semester: Spring / Summer / Fall / Winter
-CLASSROOMS = [
-
-    # ==========================================
-    # 2027 Spring Semester
-    # ==========================================
-
-
-
-    # ==========================================
-    # 2026 Fall Semester
-    # ==========================================
-
-    {
-        "year": 2026,
-        "semester": "Fall",
-        "title": "Digital Literacy and English Education",
-        "description": "Course materials, learning activities, and projects.",
-        "url": "https://dlclass.streamlit.app",
-    },
-    {
-        "year": 2026,
-        "semester": "Fall",
-        "title": "English Phonology",
-        "description": "Course materials, learning activities, and projects.",
-        "url": "https://englishphonology.streamlit.app",
-    },
-    {
-        "year": 2026,
-        "semester": "Fall",
-        "title": "English Linguistics: Special Topics II",
-        "description": "Course materials, learning activities, and projects.",
-        "url": "https://englishlinguistics.streamlit.app",
-    },
-    {
-        "year": 2026,
-        "semester": "Fall",
-        "title": "Graduate Seminar",
-        "description": "Course materials, learning activities, and projects.",
-        "url": "",
-    },
-    # ==========================================
-    # 2026 Spring Semester
-    # ==========================================
-
-    {
-        "year": 2026,
-        "semester": "Spring",
-        "title": "English Pronunciation",
-        "description": "Course materials, learning activities, and projects.",
-        "url": "https://engpro.streamlit.app",
-    },
-    {
-        "year": 2026,
-        "semester": "Spring",
-        "title": "English Phonetics",
-        "description": "Course materials, learning activities, and projects.",
-        "url": "https://englishphonetics.streamlit.app",
-    },
-    {
-        "year": 2026,
-        "semester": "Spring",
-        "title": "Graduate Course",
-        "description": "Course materials, learning activities, and projects.",
-        "url": "",
-    },
-
-
-    # ==========================================
-    # 2025 Fall Semester
-    # ==========================================
-
-
-
-]
-
-# 2. App gallery — newest entry first (insert at top).
+# 1. App gallery — newest entry first (insert at top).
 APPS = [
     # Example entry; replace with your actual app information.
     {
@@ -97,7 +20,7 @@ APPS = [
     },
 ]
 
-# 3. Online Resources — newest entry first (insert at top).
+# 2. Online Resources — newest entry first (insert at top).
 # type: YouTube / AI Literacy / Article / Guide / Website / News
 ONLINE_RESOURCES = [
     {
@@ -363,16 +286,6 @@ modal.addEventListener("click", e => { if (e.target === modal) modal.close(); })
 </html>
 """
 
-# ==================================================
-# Category tabs — fixed order, automatic rendering
-# ==================================================
-semester_order = {"Spring": 1, "Summer": 2, "Fall": 3, "Winter": 4}
-classrooms = sorted(
-    CLASSROOMS,
-    key=lambda item: (item["year"], semester_order.get(item["semester"], 0)),
-    reverse=True,
-)
-
 online = []
 for item in ONLINE_RESOURCES:
     is_video = item.get("type", "").lower() == "youtube"
@@ -383,13 +296,6 @@ for item in ONLINE_RESOURCES:
     })
 
 SECTIONS = [
-    {
-        "title": "Digital classroom",
-        "description": "Access course websites and learning materials by semester.",
-        "icon": "🎓", "label": "COURSE CLASSROOM",
-        "button": "Enter Classroom", "countLabel": "course(s)",
-        "items": classrooms,
-    },
     {
         "title": "App gallery",
         "description": "Explore sample apps designed for language learning and education.",
@@ -413,40 +319,7 @@ def render_section(section):
     components.html(html, height=page_height, scrolling=True)
 
 
-tabs = st.tabs([
-    f'{i + 1}. {section["title"]}'
-    for i, section in enumerate(SECTIONS)
-])
-
-# Digital classroom — nested semester tabs, newest first.
-with tabs[0]:
-    semesters = sorted(
-        {(item["year"], item["semester"]) for item in classrooms},
-        key=lambda pair: (pair[0], semester_order.get(pair[1], 0)),
-        reverse=True,
-    )
-
-    if not semesters:
-        st.info("Classroom links coming soon.")
-    else:
-        semester_tabs = st.tabs([
-            f"❄️ {semester} {year}" for year, semester in semesters
-        ])
-
-        for (year, semester), semester_tab in zip(semesters, semester_tabs):
-            with semester_tab:
-                courses = [
-                    item for item in classrooms
-                    if item["year"] == year and item["semester"] == semester
-                ]
-                render_section({
-                    **SECTIONS[0],
-                    "title": f"{semester} {year}",
-                    "countLabel": "course" if len(courses) == 1 else "courses",
-                    "items": courses,
-                })
-
-# App gallery and Online Resources — unchanged.
-for section, tab in zip(SECTIONS[1:], tabs[1:]):
+tabs = st.tabs([f'{i + 1}. {section["title"]}' for i, section in enumerate(SECTIONS)])
+for section, tab in zip(SECTIONS, tabs):
     with tab:
         render_section(section)
