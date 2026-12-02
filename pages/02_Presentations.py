@@ -13,6 +13,112 @@ st.set_page_config(
 )
 
 # ==================================================
+# Page Header and Home Navigation
+# ==================================================
+
+st.html("""
+<style>
+
+    .st-key-presentation_header {
+        background: linear-gradient(
+            120deg, #14283f, #25435f
+        );
+        border-radius: 12px;
+        padding: 28px 34px 34px 34px;
+        margin-bottom: 12px;
+    }
+
+    .presentation-header-label {
+        font-size: 11px;
+        letter-spacing: 2.5px;
+        color: #bdcddd;
+        margin-bottom: 18px;
+    }
+
+    .presentation-gold-line {
+        width: 45px;
+        height: 3px;
+        background: #c4a46c;
+        margin-bottom: 18px;
+    }
+
+    .presentation-header-title {
+        font-size: clamp(28px, 4vw, 38px);
+        font-weight: 600;
+        color: #ffffff;
+        line-height: 1.3;
+        margin-bottom: 12px;
+    }
+
+    .presentation-header-description {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #d3dfeb;
+    }
+
+    /* HOME link */
+
+    .st-key-presentation_header [data-testid="stPageLink"] a {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 5px;
+        padding: 5px 12px;
+        width: fit-content;
+        margin-left: auto;
+        color: #ffffff !important;
+        text-decoration: none !important;
+        transition: background 0.2s ease;
+    }
+
+    .st-key-presentation_header [data-testid="stPageLink"] a p {
+        font-size: 12px;
+        font-weight: 500;
+        color: #ffffff !important;
+    }
+
+    .st-key-presentation_header [data-testid="stPageLink"] a:hover {
+        background: rgba(255,255,255,0.18);
+        border-color: #c4a46c;
+    }
+
+</style>
+""")
+
+with st.container(
+    key="presentation_header",
+    border=False
+):
+
+    left, right = st.columns([5, 1])
+
+    with left:
+        st.html("""
+        <div class="presentation-header-label">
+            ACADEMIC ENGAGEMENT / PRESENTATION ARCHIVE
+        </div>
+        """)
+
+    with right:
+        st.page_link(
+            "HOME.py",
+            label="HOME",
+            icon="🏠"
+        )
+
+    st.html("""
+        <div class="presentation-gold-line"></div>
+
+        <div class="presentation-header-title">
+            Talks & Presentations
+        </div>
+
+        <div class="presentation-header-description">
+            Explore presentation materials
+            and share academic resources.
+        </div>
+    """)
+    
+# ==================================================
 # Presentation Archive
 # Add new presentations by year.
 # ==================================================
