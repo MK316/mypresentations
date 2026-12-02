@@ -372,10 +372,6 @@ classrooms = sorted(
     key=lambda item: (item["year"], semester_order.get(item["semester"], 0)),
     reverse=True,
 )
-classrooms = [
-    {**item, "group": f'{item["year"]} · {item["semester"]} Semester'}
-    for item in classrooms
-]
 
 online = []
 for item in ONLINE_RESOURCES:
@@ -410,11 +406,44 @@ SECTIONS = [
     },
 ]
 
+def render_section(section):
+    payload = json.dumps(section, ensure_ascii=False).replace("</", "<\\/")
+    html = HTML_TEMPLATE.replace("/*__DATA__*/{}", payload)
+    page_height = max(700, 260 + len(section["items"]) * 270)
+    components.html(html, height=page_height, scrolling=True)
+
+
 tabs = st.tabs([section["title"] for section in SECTIONS])
-for section, tab in zip(SECTIONS, tabs):
+
+# Digital classroom — nested semester tabs, newest first.
+with tabs[0]:
+    semesters = sorted(
+        {(item["year"], item["semester"]) for item in classrooms},
+        key=lambda pair: (pair[0], semester_order.get(pair[1], 0)),
+        reverse=True,
+    )
+
+    if not semesters:
+        st.info("Classroom links coming soon.")
+    else:
+        semester_tabs = st.tabs([
+            f"{semester} {year}" for year, semester in semesters
+        ])
+
+        for (year, semester), semester_tab in zip(semesters, semester_tabs):
+            with semester_tab:
+                courses = [
+                    item for item in classrooms
+                    if item["year"] == year and item["semester"] == semester
+                ]
+                render_section({
+                    **SECTIONS[0],
+                    "title": f"{semester} {year}",
+                    "countLabel": "course" if len(courses) == 1 else "courses",
+                    "items": courses,
+                })
+
+# App gallery and Online Resources — unchanged.
+for section, tab in zip(SECTIONS[1:], tabs[1:]):
     with tab:
-        payload = json.dumps(section, ensure_ascii=False).replace("</", "<\\/")
-        html = HTML_TEMPLATE.replace("/*__DATA__*/{}", payload)
-        group_count = len({item.get("group") for item in section["items"] if item.get("group")})
-        page_height = max(700, 260 + len(section["items"]) * 270 + group_count * 55)
-        components.html(html, height=page_height, scrolling=True)
+        render_section(section)
