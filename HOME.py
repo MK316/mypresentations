@@ -47,7 +47,7 @@ st.html("""
     .welcome-home .motto {
         font-size: clamp(15px, 2.2vw, 19px);
         line-height: 1.75;
-        color: #641f32;
+        color: #5481a3;
         font-style: italic;
         margin: 0 auto;
     }
