@@ -84,10 +84,15 @@ st.html("""
 </style>
 """)
 
+
 with st.container(
     key="presentation_header",
     border=False
 ):
+
+    # --------------------------------------------------
+    # Upper section: Label and HOME button
+    # --------------------------------------------------
 
     left, right = st.columns([5, 1])
 
@@ -105,18 +110,142 @@ with st.container(
             icon="🏠"
         )
 
-    st.html("""
-        <div class="presentation-gold-line"></div>
+    # --------------------------------------------------
+    # Lower section: Title and live clock
+    # --------------------------------------------------
 
-        <div class="presentation-header-title">
-            Talks & Presentations
+    title_col, clock_col = st.columns(
+        [3, 1],
+        vertical_alignment="bottom"
+    )
+
+    with title_col:
+
+        st.html("""
+            <div class="presentation-gold-line"></div>
+
+            <div class="presentation-header-title">
+                Talks & Presentations
+            </div>
+
+            <div class="presentation-header-description">
+                Explore presentation materials
+                and share academic resources.
+            </div>
+        """)
+
+    # --------------------------------------------------
+    # Live Clock — Seoul, South Korea (KST)
+    # --------------------------------------------------
+
+    with clock_col:
+
+        components.html("""
+        <!DOCTYPE html>
+        <html lang="en">
+
+        <head>
+        <meta charset="UTF-8">
+
+        <style>
+
+            body {
+                margin: 0;
+                padding: 0;
+                background: transparent;
+                font-family: "Inter", "Segoe UI", sans-serif;
+            }
+
+            .clock-container {
+                text-align: right;
+                padding: 4px 0;
+            }
+
+            .clock-label {
+                font-size: 10px;
+                letter-spacing: 2px;
+                font-weight: 500;
+                color: #bdcddd;
+                margin-bottom: 5px;
+            }
+
+            .clock-time {
+                font-size: 25px;
+                font-weight: 500;
+                letter-spacing: 1.5px;
+                font-variant-numeric: tabular-nums;
+                color: #ffffff;
+            }
+
+            .clock-date {
+                font-size: 11px;
+                color: #d3dfeb;
+                margin-top: 5px;
+            }
+
+        </style>
+        </head>
+
+        <body>
+
+        <div class="clock-container">
+
+            <div class="clock-label">
+                SEOUL · KST
+            </div>
+
+            <div class="clock-time" id="clock"></div>
+
+            <div class="clock-date" id="date"></div>
+
         </div>
 
-        <div class="presentation-header-description">
-            Explore presentation materials
-            and share academic resources.
-        </div>
-    """)
+        <script>
+
+            const timeFormatter = new Intl.DateTimeFormat(
+                "en-GB", {
+                    timeZone: "Asia/Seoul",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hourCycle: "h23"
+                }
+            );
+
+            const dateFormatter = new Intl.DateTimeFormat(
+                "en-US", {
+                    timeZone: "Asia/Seoul",
+                    weekday: "long",
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                }
+            );
+
+            function updateClock() {
+
+                const now = new Date();
+
+                document.getElementById("clock").textContent =
+                    timeFormatter.format(now);
+
+                document.getElementById("date").textContent =
+                    dateFormatter.format(now);
+
+            }
+
+            // Display immediately
+            updateClock();
+
+            // Update every second
+            setInterval(updateClock, 1000);
+
+        </script>
+
+        </body>
+        </html>
+        """, height=90, scrolling=False)
+
     
 # ==================================================
 # Presentation Archive
