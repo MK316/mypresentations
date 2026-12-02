@@ -13,10 +13,10 @@ st.set_page_config(
 )
 
 # --------------------------------------------------
-# HTML and CSS
+# Custom CSS
 # --------------------------------------------------
 
-html = """
+st.html("""
 <style>
 
     .academic-home {
@@ -98,50 +98,41 @@ html = """
         opacity: 0.85;
     }
 
-    /* Navigation cards */
+    /* Navigation card containers */
 
-    .academic-home .resource-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-        margin: 10px 0 26px 0;
-        align-items: stretch;
-    }
-
-    .academic-home a.resource-card {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-        min-height: 280px;
+    .st-key-academic_presentations,
+    .st-key-academic_workshops,
+    .st-key-academic_resources {
         background: #f3f6f9;
         border: 1px solid #e1e6ed;
         border-top: 3px solid #294d70;
         border-radius: 8px;
-        padding: 24px 22px;
-        text-decoration: none !important;
-        color: #1d3854 !important;
-        cursor: pointer;
+        padding: 22px 20px 16px 20px;
         transition: transform 0.2s ease,
                     box-shadow 0.2s ease,
                     background 0.2s ease,
                     border-color 0.2s ease;
     }
 
-    .academic-home a.resource-card:hover {
+    .st-key-academic_presentations:hover,
+    .st-key-academic_workshops:hover,
+    .st-key-academic_resources:hover {
         transform: translateY(-4px);
         box-shadow: 0 6px 16px rgba(20,40,63,0.12);
         background: #eaf0f6;
         border-top-color: #c4a46c;
-        text-decoration: none !important;
     }
 
-    .academic-home a.resource-card:focus-visible {
-        outline: 3px solid #c4a46c;
-        outline-offset: 3px;
+    /* Navigation card contents */
+
+    .academic-card {
+        font-family: "Inter", "Segoe UI", sans-serif;
+        min-height: 205px;
+        display: flex;
+        flex-direction: column;
     }
 
-    .academic-home .resource-number {
-        display: block;
+    .academic-card .resource-number {
         font-size: 11px;
         letter-spacing: 2px;
         color: #8b744b;
@@ -149,52 +140,53 @@ html = """
         margin-bottom: 14px;
     }
 
-    .academic-home .resource-icon {
-        display: block;
-        font-size: 26px;
+    .academic-card .resource-icon {
+        font-size: 28px;
         margin-bottom: 12px;
     }
 
-    .academic-home .resource-title {
-        display: block;
+    .academic-card .resource-title {
         font-size: 19px;
         font-weight: 600;
         color: #1d3854;
         margin-bottom: 10px;
     }
 
-    .academic-home .resource-description {
-        display: block;
+    .academic-card .resource-description {
         font-size: 14px;
         line-height: 1.7;
         color: #58697a;
+        padding-bottom: 18px;
         flex-grow: 1;
-        padding-bottom: 22px;
     }
 
-    /* Navigation text and arrow */
-
-    .academic-home .resource-link {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        border-top: 1px solid #dce3eb;
+    .academic-card .resource-divider {
+        height: 1px;
+        background: #dce3eb;
         margin-top: auto;
-        padding-top: 15px;
-        font-size: 12px;
+        margin-bottom: 4px;
+    }
+
+    /* Native Streamlit page links */
+
+    .st-key-academic_presentations [data-testid="stPageLink"] a,
+    .st-key-academic_workshops [data-testid="stPageLink"] a,
+    .st-key-academic_resources [data-testid="stPageLink"] a {
+        background: transparent;
+        color: #294d70 !important;
+        font-size: 13px;
         font-weight: 600;
-        color: #294d70;
+        border-radius: 5px;
+        padding: 10px 8px;
+        text-decoration: none !important;
+        transition: background 0.2s ease;
     }
 
-    .academic-home .resource-arrow {
-        display: inline-block;
-        font-size: 22px;
-        transition: transform 0.2s ease;
-    }
-
-    .academic-home .resource-card:hover .resource-arrow {
-        transform: translateX(5px);
+    .st-key-academic_presentations [data-testid="stPageLink"] a:hover,
+    .st-key-academic_workshops [data-testid="stPageLink"] a:hover,
+    .st-key-academic_resources [data-testid="stPageLink"] a:hover {
+        background: #dce6ef;
+        color: #14283f !important;
     }
 
     /* Navigation guide */
@@ -231,27 +223,28 @@ html = """
 
     @media (max-width: 700px) {
 
-        .academic-home .resource-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .academic-home a.resource-card {
-            min-height: 230px;
-        }
-
         .academic-home .hero {
             padding: 32px 24px;
+        }
+
+        .academic-card {
+            min-height: 160px;
         }
 
     }
 
 </style>
+""")
 
+# --------------------------------------------------
+# Hero Section and Introduction
+# --------------------------------------------------
+
+st.html("""
 <div class="academic-home">
 
-    <!-- Hero section -->
-
     <div class="hero">
+
         <div class="hero-label">
             ACADEMIC RESOURCES / FACULTY PORTAL
         </div>
@@ -269,11 +262,11 @@ html = """
         <div class="hero-motto">
             Connecting knowledge, practice, and innovation.
         </div>
+
     </div>
 
-    <!-- Introduction -->
-
     <div class="intro">
+
         <div class="intro-title">
             A Space for Academic Exchange
         </div>
@@ -284,80 +277,130 @@ html = """
             professional learning, collaboration, and the exploration
             of new ideas in education.
         </div>
-    </div>
-
-    <!-- Navigation cards -->
-
-    <div class="resource-grid">
-
-        <a class="resource-card" href="./Presentations" target="_self">
-            <span class="resource-number">01 / SHARE</span>
-            <span class="resource-icon">📊</span>
-            <span class="resource-title">Presentations</span>
-            <span class="resource-description">
-                Academic talks, invited lectures,
-                and conference presentations.
-            </span>
-            <span class="resource-link">
-                <span>Explore presentations</span>
-                <span class="resource-arrow">→</span>
-            </span>
-        </a>
-
-        <a class="resource-card" href="./Workshops" target="_self">
-            <span class="resource-number">02 / EXPLORE</span>
-            <span class="resource-icon">💡</span>
-            <span class="resource-title">Workshops</span>
-            <span class="resource-description">
-                Hands-on learning, interactive sessions,
-                and professional development.
-            </span>
-            <span class="resource-link">
-                <span>Explore workshops</span>
-                <span class="resource-arrow">→</span>
-            </span>
-        </a>
-
-        <a class="resource-card" href="./Resources" target="_self">
-            <span class="resource-number">03 / LEARN</span>
-            <span class="resource-icon">📚</span>
-            <span class="resource-title">Resources</span>
-            <span class="resource-description">
-                Selected materials and digital tools
-                for continued learning.
-            </span>
-            <span class="resource-link">
-                <span>Explore resources</span>
-                <span class="resource-arrow">→</span>
-            </span>
-        </a>
 
     </div>
 
-    <!-- Navigation guide -->
+</div>
+""")
+
+# --------------------------------------------------
+# Navigation Menu Information
+# --------------------------------------------------
+
+MENUS = [
+    {
+        "key": "academic_presentations",
+        "number": "01 / SHARE",
+        "icon": "📊",
+        "title": "Presentations",
+        "description": (
+            "Academic talks, invited lectures, "
+            "and conference presentations."
+        ),
+        "label": "Explore presentations →",
+        "page": "pages/02_Presentations.py",
+    },
+    {
+        "key": "academic_workshops",
+        "number": "02 / EXPLORE",
+        "icon": "💡",
+        "title": "Workshops",
+        "description": (
+            "Hands-on learning, interactive sessions, "
+            "and professional development."
+        ),
+        "label": "Explore workshops →",
+        "page": "pages/03_Workshops.py",
+    },
+    {
+        "key": "academic_resources",
+        "number": "03 / LEARN",
+        "icon": "📚",
+        "title": "Resources",
+        "description": (
+            "Selected materials and digital tools "
+            "for continued learning."
+        ),
+        "label": "Explore resources →",
+        "page": "pages/04_Resources.py",
+    },
+]
+
+# --------------------------------------------------
+# Navigation Cards
+# --------------------------------------------------
+
+cols = st.columns(3, gap="medium")
+
+for col, menu in zip(cols, MENUS):
+
+    with col:
+
+        with st.container(
+            key=menu["key"],
+            border=False
+        ):
+
+            st.html(f"""
+            <div class="academic-card">
+
+                <div class="resource-number">
+                    {menu["number"]}
+                </div>
+
+                <div class="resource-icon">
+                    {menu["icon"]}
+                </div>
+
+                <div class="resource-title">
+                    {menu["title"]}
+                </div>
+
+                <div class="resource-description">
+                    {menu["description"]}
+                </div>
+
+                <div class="resource-divider"></div>
+
+            </div>
+            """)
+
+            # Native Streamlit navigation
+            # No browser-level refresh
+
+            st.page_link(
+                menu["page"],
+                label=menu["label"],
+                use_container_width=True
+            )
+
+# --------------------------------------------------
+# Navigation Guide and Footer
+# --------------------------------------------------
+
+st.html("""
+<div class="academic-home">
 
     <div class="navigation-note">
+
         <strong>Getting Started</strong><br>
+
         Select a category above or use the sidebar
         to explore academic materials.
+
     </div>
 
-    <!-- Footer -->
-
     <div class="footer">
+
         <strong>Department of English Education</strong><br>
+
         Gyeongsang National University
 
         <div class="footer-motto">
             TEACHING · RESEARCH · ACADEMIC ENGAGEMENT
         </div>
+
     </div>
 
 </div>
-"""
-
-# --------------------------------------------------
-# Render HTML directly (without Markdown parsing)
-# --------------------------------------------------
-
-st.html(html)
+""")
