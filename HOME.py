@@ -10,7 +10,7 @@ st.set_page_config(
 )
 
 # GIF file (relative to HOME.py)
-GIF_PATH = Path(__file__).resolve().parent / "assets" / "Learning_journey.gif"
+GIF_PATH = Path(__file__).resolve().parent / "assets" / "Learning_Journey.gif"
 
 # Minimal white welcome page; keep native sidebar navigation.
 st.html("""
