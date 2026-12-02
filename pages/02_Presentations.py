@@ -26,6 +26,15 @@ LINKS = [
         "note": "2026 하반기 정책포럼",
         "url": "https://docs.google.com/presentation/d/1powkuMYa4ikh8UOUwWMd-p0GqULPy3I-KdQ81ALZWj0/edit?usp=sharing",
     },
+        {
+        "year": 2026,
+        "date": "2026-1-12",
+        "category": "AI & Education",
+        "title": "Bringing Streamlit into Your Classroom",
+        "subtitle": "교수자가 만드는 수업 앱",
+        "note": "인문대 AI 연구 모임",
+        "url": "https://gnu26112.streamlit.app/",
+    },
 ]
 
 # Sort by date (newest first)
