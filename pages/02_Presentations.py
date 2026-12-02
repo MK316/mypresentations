@@ -1,6 +1,7 @@
 
 import json
 from pathlib import Path
+from datetime import datetime
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -11,12 +12,22 @@ st.set_page_config(
     layout="wide"
 )
 
-# --------------------------------------------------
+# ==================================================
 # Presentation Archive
-# Add new presentations here.
-# --------------------------------------------------
+# Add new presentations by year.
+# ==================================================
 
 LINKS = [
+
+    # ----------------------------------------------
+    # 2027
+    # ----------------------------------------------
+
+
+    # ----------------------------------------------
+    # 2026
+    # ----------------------------------------------
+
     {
         "year": 2026,
         "date": "2026-12-03",
@@ -26,7 +37,8 @@ LINKS = [
         "note": "2026 하반기 정책포럼",
         "url": "https://docs.google.com/presentation/d/1powkuMYa4ikh8UOUwWMd-p0GqULPy3I-KdQ81ALZWj0/edit?usp=sharing",
     },
-        {
+
+    {
         "year": 2026,
         "date": "2026-01-12",
         "category": "AI & Education",
@@ -35,16 +47,21 @@ LINKS = [
         "note": "인문대 AI 연구 모임",
         "url": "https://gnu26112.streamlit.app/",
     },
+
+
+    # ----------------------------------------------
+    # 2025
+    # ----------------------------------------------
+
+
 ]
 
-# Sort by date (newest first)
-# --------------------------------------------------
-# Assign chronological numbers within each year
-# --------------------------------------------------
 
-from datetime import datetime
+# ==================================================
+# Date normalization and chronological numbering
+# ==================================================
 
-# Normalize date format (YYYY-MM-DD)
+# Normalize date format
 for item in LINKS:
     item["date"] = datetime.strptime(
         item["date"], "%Y-%m-%d"
@@ -53,7 +70,7 @@ for item in LINKS:
 # Sort chronologically (oldest first)
 LINKS.sort(key=lambda x: x["date"])
 
-# Assign presentation numbers by year
+# Assign presentation numbers within each year
 year_counts = {}
 
 for item in LINKS:
@@ -62,11 +79,15 @@ for item in LINKS:
     item["number"] = year_counts[year]
 
 # Display newest presentations first
-LINKS.sort(key=lambda x: x["date"], reverse=True)
+LINKS.sort(
+    key=lambda x: x["date"],
+    reverse=True
+)
 
-# --------------------------------------------------
-# Load HTML
-# --------------------------------------------------
+
+# ==================================================
+# Load HTML template
+# ==================================================
 
 HTML_PATH = (
     Path(__file__).resolve().parent.parent
@@ -78,25 +99,60 @@ if not HTML_PATH.is_file():
     st.error("assets/links_qr.html was not found.")
     st.stop()
 
-html = HTML_PATH.read_text(encoding="utf-8")
+html_template = HTML_PATH.read_text(encoding="utf-8")
 
-links_json = json.dumps(
-    LINKS, ensure_ascii=False
-).replace("</", "<\\/")
 
-html = html.replace(
-    "/*__LINKS__*/[]",
-    links_json
+# ==================================================
+# Create year tabs automatically
+# ==================================================
+
+years = sorted(
+    {item["year"] for item in LINKS},
+    reverse=True
 )
 
-# --------------------------------------------------
-# Render the page
-# --------------------------------------------------
+if not years:
+    st.info("No presentations available.")
+    st.stop()
 
-page_height = max(900, 400 + len(LINKS) * 280)
+tabs = st.tabs([str(year) for year in years])
 
-components.html(
-    html,
-    height=page_height,
-    scrolling=True
-)
+
+# ==================================================
+# Render presentations by year
+# ==================================================
+
+for year, tab in zip(years, tabs):
+
+    with tab:
+
+        # Select presentations for this year
+        year_links = [
+            item for item in LINKS
+            if item["year"] == year
+        ]
+
+        # Convert presentation data to JSON
+        links_json = json.dumps(
+            year_links,
+            ensure_ascii=False
+        ).replace("</", "<\\/")
+
+        # Insert data into HTML template
+        html = html_template.replace(
+            "/*__LINKS__*/[]",
+            links_json
+        )
+
+        # Adjust iframe height
+        page_height = max(
+            900,
+            400 + len(year_links) * 280
+        )
+
+        # Render presentation archive
+        components.html(
+            html,
+            height=page_height,
+            scrolling=True
+        )
