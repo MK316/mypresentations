@@ -559,7 +559,7 @@ years.forEach(year => {
                 <div class="talk-content">
 
                     <div class="talk-category">
-                        ${String(number + 1).padStart(2, "0")}
+                        ${String(talk.number ?? (talks.length - number)).padStart(2, "0")}
                         / ${escapeHTML(talk.category)}
                     </div>
 
