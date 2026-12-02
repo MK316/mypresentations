@@ -364,7 +364,7 @@ else:
 st.html(f"""
 <div class="welcome-home">
 
-    <h1>Welcome to MK316's Academic Hub</h1>
+    <h2>Welcome to MK316's Academic Hub</h2>
 
     {image_html}
 
