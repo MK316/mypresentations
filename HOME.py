@@ -91,6 +91,13 @@ st.html("""
 
     /* ---------- Small QR code (top-left) ---------- */
 
+    .qr-home {
+        position: fixed;
+        right: 18px;
+        bottom: 16px;
+        z-index: 1000000;
+    }
+
     .qr-home summary {
         list-style: none;
         display: inline-flex;
@@ -98,7 +105,13 @@ st.html("""
         align-items: center;
         gap: 4px;
         cursor: zoom-in;
-        padding: 4px 12px;
+        padding: 4px;
+        opacity: 0.75;
+        transition: opacity 0.2s ease;
+    }
+
+    .qr-home summary:hover {
+        opacity: 1;
     }
 
     .qr-home summary::-webkit-details-marker {
@@ -106,8 +119,8 @@ st.html("""
     }
 
     .qr-home .qr-small {
-        width: 64px;
-        height: 64px;
+        width: 44px;
+        height: 44px;
         border: 1px solid #dce3eb;
         border-radius: 6px;
         background: #ffffff;
@@ -120,8 +133,8 @@ st.html("""
     }
 
     .qr-home .qr-hint {
-        font-size: 10px;
-        letter-spacing: 1.5px;
+        font-size: 8px;
+        letter-spacing: 1.2px;
         color: #8795a3;
         font-family: "Inter", "Segoe UI", sans-serif;
     }
@@ -185,46 +198,41 @@ st.html("""
 """)
 
 # --------------------------------------------------
-# Top row: QR code (left) and live clock (right)
+# QR code (fixed, bottom-right; click to enlarge)
 # --------------------------------------------------
 
-qr_col, clock_col = st.columns([1, 3])
+if QR_PATH.is_file():
 
-with qr_col:
+    qr_data = base64.b64encode(
+        QR_PATH.read_bytes()
+    ).decode("ascii")
 
-    if QR_PATH.is_file():
+    st.html(f"""
+    <details class="qr-home">
+        <summary title="Click to enlarge">
+            <img class="qr-small"
+                 src="data:image/png;base64,{qr_data}"
+                 alt="QR code for {APP_URL}">
+            <span class="qr-hint">SCAN ME</span>
+        </summary>
 
-        qr_data = base64.b64encode(
-            QR_PATH.read_bytes()
-        ).decode("ascii")
-
-        st.html(f"""
-        <details class="qr-home">
-            <summary title="Click to enlarge">
-                <img class="qr-small"
+        <div class="qr-overlay">
+            <div class="qr-card">
+                <img class="qr-large"
                      src="data:image/png;base64,{qr_data}"
                      alt="QR code for {APP_URL}">
-                <span class="qr-hint">SCAN ME</span>
-            </summary>
-
-            <div class="qr-overlay">
-                <div class="qr-card">
-                    <img class="qr-large"
-                         src="data:image/png;base64,{qr_data}"
-                         alt="QR code for {APP_URL}">
-                    <div class="qr-url">{APP_URL}</div>
-                    <div class="qr-close">Click anywhere to close</div>
-                </div>
+                <div class="qr-url">{APP_URL}</div>
+                <div class="qr-close">Click anywhere to close</div>
             </div>
-        </details>
-        """)
+        </div>
+    </details>
+    """)
 
 # --------------------------------------------------
 # Live Clock — Seoul, South Korea (KST)
 # --------------------------------------------------
 
-with clock_col:
-    components.html("""
+components.html("""
 <!DOCTYPE html>
 <html lang="en">
 <head>
